@@ -1,0 +1,2026 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>ĐỀ KIỂM TRA THỬ CUỐI HỌC KÌ I – ĐỀ SỐ 01 (MỨC ĐỘ TB – KHÁ)</title>
+  
+
+  <!-- KaTeX 0.16 CDN (Async non-blocking upgrade; Pure-CSS Math renders immediately offline at 0ms) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+
+  <style>
+    :root {
+      --primary: #1d4ed8;
+      --primary-dark: #1e40af;
+      --primary-light: #eff6ff;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+      --danger: #dc2626;
+      --danger-bg: #fef2f2;
+      --warning: #d97706;
+      --warning-bg: #fffbeb;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ============================================================
+       PURE-CSS TEXTBOOK MATH (Hiển thị 0ms cả khi Offline hoặc Tắt JS)
+       ============================================================ */
+    .m, .dmath {
+      font-family: "Times New Roman", "STIX Two Text", "Cambria Math", Georgia, serif;
+      white-space: normal;
+      word-break: break-word;
+    }
+    .dmath {
+      text-align: center;
+      margin: 8px 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      padding: 2px 0;
+    }
+    .m i, .dmath i { font-style: italic; }
+    .rel { margin: 0 0.2em; }
+    .bin { margin: 0 0.14em; }
+    .fn { font-style: normal; margin-right: 0.1em; }
+    .rm { font-style: normal; }
+    .fr {
+      display: inline-flex;
+      flex-direction: column;
+      vertical-align: middle;
+      text-align: center;
+      margin: 0 0.12em;
+      line-height: 1.15;
+      font-size: 0.92em;
+    }
+    .fr > span:first-child {
+      border-bottom: 1.2px solid currentColor;
+      padding: 0 0.22em 0.06em;
+    }
+    .fr > span:last-child {
+      padding: 0.06em 0.22em 0;
+    }
+    .sq { white-space: nowrap; }
+    .rad {
+      border-top: 1.2px solid currentColor;
+      padding: 0 0.1em;
+      margin-left: 0.02em;
+    }
+    .vec {
+      position: relative;
+      display: inline-block;
+      padding-top: 0.36em;
+      line-height: 1;
+    }
+    .vec::before {
+      content: "";
+      position: absolute;
+      left: 0.05em;
+      right: 0.16em;
+      top: 0.13em;
+      border-top: 1.2px solid currentColor;
+    }
+    .vec::after {
+      content: "";
+      position: absolute;
+      right: 0.06em;
+      top: -0.02em;
+      border: 0.16em solid transparent;
+      border-left: 0.3em solid currentColor;
+      border-right: 0;
+    }
+    .hat {
+      position: relative;
+      display: inline-block;
+      padding-top: 0.32em;
+      line-height: 1;
+    }
+    .hat::before {
+      content: "^";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -0.34em;
+      text-align: center;
+      transform: scaleX(2.1);
+    }
+    .ovl { border-top: 1.2px solid currentColor; }
+    .lim {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      line-height: 1.1;
+      margin-right: 0.15em;
+    }
+    .limsub { font-size: 0.72em; }
+    .cases {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+      margin: 2px 0;
+    }
+    .cases .brace {
+      font-size: 2.35em;
+      line-height: 1;
+      font-weight: 200;
+      margin-right: 0.1em;
+      transform: scaleX(0.65);
+    }
+    .cases .rows {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      line-height: 1.4;
+      gap: 2px;
+    }
+    sup, sub { font-size: 0.74em; line-height: 0; }
+    .katex { font-size: 1.04em; }
+    .katex-display { overflow-x: auto; overflow-y: hidden; margin: 6px 0; }
+
+    /* ============================================================
+       KIẾN TRÚC KÉP: BẢN ĐỌC TĨNH (#static) vs TƯƠNG TÁC (#appInteractive)
+       - Khi trình xem tắt JS (Zalo iPhone / QuickLook): #static HIỆN, #appInteractive ẨN!
+       - Khi trình duyệt chạy JS (Safari/Chrome/Link web): #appInteractive HIỆN, #static ẨN!
+       ============================================================ */
+    body:not(.js) #appInteractive { display: none !important; }
+    body.js #static { display: none !important; }
+
+    #static {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 14px 14px 40px;
+    }
+    .static-banner {
+      background: #fffbeb;
+      border: 2px solid #f59e0b;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      color: #451a03;
+      font-size: 0.95rem;
+      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.12);
+    }
+    .static-banner h3 {
+      margin: 0 0 6px 0;
+      font-size: 1.02rem;
+      color: #92400e;
+    }
+    .static-banner ul {
+      margin: 6px 0 0 18px;
+      padding: 0;
+    }
+    .static-banner li { margin-bottom: 4px; }
+    #jserr {
+      display: none;
+      background: #fef2f2;
+      border: 2px solid #ef4444;
+      color: #7f1d1d;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+    .st-header-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+    .st-part {
+      background: #1e293b;
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin: 18px 0 12px;
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+    .st-q {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+    .st-opts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 10px;
+    }
+    @media (max-width: 600px) {
+      .st-opts { grid-template-columns: 1fr; }
+    }
+    .st-opt {
+      padding: 8px 10px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      background: #f8fafc;
+    }
+    .st-tf { margin-top: 8px; padding-left: 8px; border-left: 3px solid #cbd5e1; }
+    .st-tf-row { padding: 4px 0; }
+    .st-sa {
+      margin-top: 8px;
+      padding: 6px 10px;
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      border-radius: 8px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    /* ============================================================
+       GIAO DIỆN THI ONLINE (#appInteractive) — MOBILE FIRST
+       ============================================================ */
+    #appInteractive { padding-bottom: 84px; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+    .topbar-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--primary-dark);
+      min-width: 0;
+    }
+    .brand-title-text {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .badge-code {
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.78rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .hud {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .hud-pill {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .timer-warn {
+      background: var(--danger-bg) !important;
+      color: var(--danger) !important;
+      border-color: #fca5a5 !important;
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.72; }
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 8px 15px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s, background 0.15s;
+      font-family: inherit;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-outline:hover { background: #f8fafc; }
+    .btn-sol {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: 1px solid #bfdbfe;
+      margin-top: 10px;
+      padding: 7px 14px;
+      font-size: 0.88rem;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 18px auto;
+      padding: 0 14px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 290px;
+      gap: 18px;
+      align-items: start;
+    }
+    #examMain { min-width: 0; max-width: 100%; }
+    @media (max-width: 920px) {
+      .container { grid-template-columns: minmax(0, 1fr); padding: 0 10px; margin-top: 12px; }
+      .sidebar { display: none; }
+    }
+
+    /* Exam Header Card */
+    .exam-header {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 16px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+    .header-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 12px;
+      text-align: center;
+      border-bottom: 1px dashed var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 640px) {
+      .header-grid { grid-template-columns: 1fr; gap: 6px; }
+      .exam-header { padding: 14px; }
+      .topbar-inner { padding: 8px 10px; }
+      .brand { max-width: 100%; width: 100%; justify-content: space-between; }
+      .hud { width: 100%; justify-content: space-between; }
+      #progressPill { display: none; }
+    }
+
+    .student-inputs {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+    .field-group label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    /* >= 16px font-size prevents iPhone Safari auto-zoom! */
+    .field-control {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 16px;
+      font-family: inherit;
+      background: #fff;
+      color: var(--text);
+    }
+    .field-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.12);
+    }
+
+    /* Result Banner */
+    .result-banner {
+      display: none;
+      background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
+      border: 2px solid #93c5fd;
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+      scroll-margin-top: 84px;
+    }
+    .result-banner.show { display: block; }
+    .score-big { font-size: 1.8rem; font-weight: 800; color: var(--primary); }
+    .score-breakdown {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .breakdown-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.9rem;
+    }
+    .exam-author-footer {
+      text-align: center;
+      margin: 18px auto 6px;
+      padding: 10px 14px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      border-top: 1px dashed var(--border);
+    }
+    .gs-status {
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .gs-status.show { display: flex; }
+    .gs-sending { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .gs-ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .gs-err { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+    /* Sections & Question Cards */
+    .section-header {
+      background: #1e293b;
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 12px;
+      margin: 20px 0 12px;
+    }
+    .section-header h2 { margin: 0; font-size: 1.02rem; }
+    .section-header p { margin: 4px 0 0; font-size: 0.85rem; color: #cbd5e1; }
+
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+      scroll-margin-top: 84px;
+    }
+    .q-card.highlight { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.14); }
+    @media (max-width: 640px) {
+      .q-card { padding: 14px 13px; border-radius: 12px; }
+    }
+    .q-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .q-num {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.98rem;
+      background: var(--primary-light);
+      padding: 3px 10px;
+      border-radius: 8px;
+    }
+    .q-status {
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      display: none;
+    }
+    .q-status.show { display: inline-block; }
+    .st-ok { background: var(--success-bg); color: var(--success); border: 1px solid #86efac; }
+    .st-part { background: var(--warning-bg); color: var(--warning); border: 1px solid #fcd34d; }
+    .st-err { background: var(--danger-bg); color: var(--danger); border: 1px solid #fca5a5; }
+
+    .q-body-flex {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      justify-content: space-between;
+    }
+    .q-stem { flex: 1; min-width: 0; font-size: 1rem; }
+    .q-fig { flex-shrink: 0; max-width: 280px; text-align: center; }
+    @media (max-width: 680px) {
+      .q-body-flex { flex-direction: column; }
+      .q-fig { max-width: 100%; width: 100%; align-self: center; }
+    }
+    .q-fig svg, .q-fig img, svg.fig, img.fig {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: 8px auto;
+    }
+    .table-wrap, .table-container {
+      max-width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 10px 0;
+    }
+    .exam-table, .data-table {
+      border-collapse: collapse;
+      margin: 0 auto;
+      font-size: 0.92rem;
+      min-width: 260px;
+    }
+    .exam-table th, .exam-table td, .data-table th, .data-table td {
+      border: 1px solid #94a3b8;
+      padding: 6px 10px;
+      text-align: center;
+    }
+    .exam-table th, .data-table th { background: #f1f5f9; font-weight: 700; }
+
+    /* Part I MCQ Options — Thumb-friendly */
+    .mc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (max-width: 620px) {
+      .mc-grid { grid-template-columns: 1fr; }
+    }
+    .mc-opt {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      min-height: 48px;
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      cursor: pointer;
+      background: #fff;
+      transition: all 0.12s ease;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    .mc-opt:hover { border-color: #93c5fd; background: #f8fafc; }
+    .mc-opt.selected { border-color: var(--primary); background: var(--primary-light); font-weight: 600; }
+    .mc-opt.correct { border-color: var(--success); background: var(--success-bg); }
+    .mc-opt.wrong { border-color: var(--danger); background: var(--danger-bg); }
+    .opt-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1.5px solid var(--primary);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.88rem;
+      flex-shrink: 0;
+    }
+    .mc-opt.selected .opt-letter { background: var(--primary); color: #fff; }
+    .mc-opt.correct .opt-letter { background: var(--success); border-color: var(--success); color: #fff; }
+    .mc-opt.wrong .opt-letter { background: var(--danger); border-color: var(--danger); color: #fff; }
+
+    /* Part II True/False — Card layout that converts cleanly on narrow phones */
+    .tf-list {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tf-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      background: #f8fafc;
+    }
+    .tf-row.tf-correct { background: var(--success-bg); border-color: #86efac; }
+    .tf-row.tf-wrong { background: var(--danger-bg); border-color: #fca5a5; }
+    .tf-prop { flex: 1; min-width: 0; font-size: 0.97rem; }
+    .tf-label { font-weight: 700; color: var(--primary); margin-right: 4px; }
+    .tf-btns {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .tf-btn {
+      min-width: 68px;
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: var(--text);
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tf-btn.active-true { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .tf-btn.active-false { background: #334155; color: #fff; border-color: #334155; }
+    .tf-ans-tag {
+      display: none;
+      margin-top: 6px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: #fff;
+      border: 1px solid var(--border);
+    }
+    @media (max-width: 640px) {
+      .tf-row { flex-direction: column; align-items: stretch; gap: 10px; }
+      .tf-btns { width: 100%; }
+      .tf-btn { flex: 1; min-height: 44px; }
+    }
+
+    /* Part III Short Answer — >= 16px + Quick Symbol Keypad Chips for Mobile */
+    .sa-box {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sa-input-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .sa-input {
+      width: 210px;
+      max-width: 100%;
+      padding: 10px 14px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      font-size: 18px;
+      font-weight: 700;
+      text-align: center;
+      color: var(--text);
+      background: #fff;
+    }
+    .sa-input:focus { outline: none; border-color: var(--primary); }
+    .sa-input.sa-correct { border-color: var(--success); background: var(--success-bg); color: var(--success); }
+    .sa-input.sa-wrong { border-color: var(--danger); background: var(--danger-bg); color: var(--danger); }
+    .sa-chips {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .sa-chip {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+      min-height: 36px;
+    }
+    .sa-chip:active { background: var(--primary-light); border-color: var(--primary); }
+    .sa-feedback { font-weight: 700; font-size: 0.92rem; }
+
+    /* Part IV Essay note */
+    .essay-note {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Solution Box */
+    .sol-box {
+      display: none;
+      margin-top: 12px;
+      padding: 14px;
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      overflow-x: auto;
+    }
+    .sol-box.open { display: block; }
+    .sol-title { font-weight: 700; color: var(--primary-dark); margin-bottom: 6px; }
+
+    /* Desktop Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 76px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+    .nav-group-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 10px 0 6px;
+      text-transform: uppercase;
+    }
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+    .nav-dot {
+      padding: 7px 0;
+      text-align: center;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: #fff;
+      user-select: none;
+    }
+    .nav-dot.done { background: var(--primary-light); border-color: var(--primary); color: var(--primary-dark); }
+    .nav-dot.part { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+    .nav-dot.res-ok { background: var(--success-bg); border-color: var(--success); color: var(--success); }
+    .nav-dot.res-part { background: var(--warning-bg); border-color: var(--warning); color: var(--warning); }
+    .nav-dot.res-err { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); }
+
+    /* Mobile Fixed Bottom Action Bar + Slide-up Matrix Drawer */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 120;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+      gap: 8px;
+      box-shadow: 0 -4px 14px rgba(15, 23, 42, 0.08);
+    }
+    @media (max-width: 920px) {
+      .mobile-bar { display: flex; align-items: center; }
+    }
+    .mobile-bar .btn { min-height: 44px; font-size: 0.9rem; }
+
+    /* Bottom Drawer & Custom Modals (Zero native alert/confirm/prompt!) */
+    .drawer-backdrop, .cx-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      z-index: 300;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+    .drawer-backdrop.open { display: flex; align-items: flex-end; padding: 0; }
+    .cx-backdrop.open { display: flex; }
+
+    .drawer-sheet {
+      background: #fff;
+      width: 100%;
+      max-height: 78vh;
+      overflow-y: auto;
+      border-radius: 18px 18px 0 0;
+      padding: 16px 16px calc(20px + env(safe-area-inset-bottom));
+      box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.22);
+    }
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cx-card {
+      background: #fff;
+      width: 100%;
+      max-width: 480px;
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.28);
+      text-align: left;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .cx-title { margin: 0 0 8px; font-size: 1.12rem; color: var(--text); }
+    .cx-body { font-size: 0.95rem; color: var(--muted); margin-bottom: 16px; }
+    .cx-actions { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+    .cx-score-circle {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #2563eb, #1e40af);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 12px;
+    }
+
+    @media print {
+      .topbar, .sidebar, .mobile-bar, .btn, .sa-chips { display: none !important; }
+      #static { display: none !important; }
+      #appInteractive { display: block !important; padding-bottom: 0; }
+      .container { display: block !important; max-width: 100%; }
+      .sol-box { display: block !important; }
+      .q-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =================================================================
+       BẢN ĐỌC TĨNH DỰ PHÒNG (Hiện ngay khi trình xem tắt JS như Zalo iOS)
+       ================================================================= -->
+  <div id="static">
+    <div id="jserr"></div>
+    <div class="static-banner">
+      <h3>📱 Bạn đang mở ở chế độ Đọc đề (chưa bật Tương tác chấm điểm)</h3>
+      <div>Trình xem tệp hiện tại đang tạm khóa mã tương tác. Để làm bài trực tuyến, đếm giờ và chấm điểm tự động:</div>
+      <ul>
+        <li><b>Android:</b> Trong Zalo bấm biểu tượng <b>⋮</b> (góc trên phải) &rarr; chọn <b>Mở bằng trình duyệt / Chrome</b> để làm bài trực tiếp.</li>
+        <li><b>iPhone:</b> Tệp <code>.html</code> tải về máy trên iPhone bị Apple khóa JavaScript (và menu Chia sẻ không có nút Mở bằng Safari). Hãy bấm vào <b>đường link web (<code>https://...</code>)</b> mà Thầy/Cô gửi để làm bài &amp; chấm điểm trực tiếp!</li>
+      </ul>
+    </div>
+    <div class="st-header-card"><div style="font-weight:700; margin-bottom:4px;">TỔ TOÁN – TRƯỜNG THPT VÀ THPT TÂY SƠN &bull; ÔN TẬP CUỐI HỌC KÌ I – NĂM HỌC 2026 – 2027</div><h2 style="margin:6px 0 4px; font-size:1.12rem;">ĐỀ KIỂM TRA THỬ CUỐI HỌC KÌ I – ĐỀ SỐ 01 (MỨC ĐỘ TB – KHÁ)</h2><div style="color:#475569; font-size:0.92rem;">MÔN: TOÁN – LỚP 10 &bull; Bám sát Khung Ma trận &amp; Bản đặc tả mới • Thời gian làm bài: 90 phút</div></div>
+<div class="st-part">PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn</div>
+<div class="st-q"><div><b>Câu 1.</b> Trong các câu sau, câu nào là một mệnh đề toán học?</div><div class="st-opts"><div class="st-opt"><b>A.</b> Hôm nay trời nhiều mây quá!</div><div class="st-opt"><b>B.</b> Số <span class="m">17</span> là số nguyên tố.</div><div class="st-opt"><b>C.</b> Bạn đã ôn tập xong chương Vectơ chưa?</div><div class="st-opt"><b>D.</b> <span class="m">2<i>x</i><span class="bin">+</span>1<span class="rel">&gt;</span>5</span>.</div></div></div>
+<div class="st-q"><div><b>Câu 2.</b> Cho mệnh đề <span class="m"><i>P</i>:&quot;∀<i>x</i><span class="rel">∈</span>ℝ,<i>x</i><sup>2</sup><span class="bin">+</span>1<span class="rel">≥</span>2<i>x</i>&quot;</span>. Mệnh đề phủ định của <span class="m"><i>P</i></span> là:</div><div class="st-opts"><div class="st-opt"><b>A.</b> <span class="m">∃<i>x</i><span class="rel">∈</span>ℝ,<i>x</i><sup>2</sup><span class="bin">+</span>1<span class="rel">&lt;</span>2<i>x</i></span></div><div class="st-opt"><b>B.</b> <span class="m">∃<i>x</i><span class="rel">∈</span>ℝ,<i>x</i><sup>2</sup><span class="bin">+</span>1<span class="rel">≤</span>2<i>x</i></span></div><div class="st-opt"><b>C.</b> <span class="m">∀<i>x</i><span class="rel">∈</span>ℝ,<i>x</i><sup>2</sup><span class="bin">+</span>1<span class="rel">&lt;</span>2<i>x</i></span></div><div class="st-opt"><b>D.</b> <span class="m">∃<i>x</i><span class="rel">∈</span>ℝ,<i>x</i><sup>2</sup><span class="bin">+</span>1<span class="rel">&gt;</span>2<i>x</i></span></div></div></div>
+<div class="st-q"><div><b>Câu 3.</b> Cho hai tập hợp <span class="m"><i>A</i><span class="rel">=</span>{1;2;3;5;7}</span> và <span class="m"><i>B</i><span class="rel">=</span>{2;4;5;6;8}</span>. Tập hợp <span class="m"><i>A</i>∖<i>B</i></span> là:</div><div class="st-opts"><div class="st-opt"><b>A.</b> <span class="m">{2;5}</span></div><div class="st-opt"><b>B.</b> <span class="m">{1;3;7}</span></div><div class="st-opt"><b>C.</b> <span class="m">{4;6;8}</span></div><div class="st-opt"><b>D.</b> <span class="m">{1;2;3;4;5;6;7;8}</span></div></div></div>
+<div class="st-q"><div><b>Câu 4.</b> Cặp số <span class="m">(<i>x</i>;<i>y</i>)</span> nào sau đây là một nghiệm của bất phương trình <span class="m">3<i>x</i><span class="bin">−</span>2<i>y</i><span class="rel">&lt;</span>5</span>?</div><div class="st-opts"><div class="st-opt"><b>A.</b> <span class="m">(3;1)</span></div><div class="st-opt"><b>B.</b> <span class="m">(2;0)</span></div><div class="st-opt"><b>C.</b> <span class="m">(1;−1)</span></div><div class="st-opt"><b>D.</b> <span class="m">(2;1)</span></div></div></div>
+<div class="st-q"><div><b>Câu 5.</b> Phần không bị gạch chéo (không kể bờ đường thẳng nét đứt) ở hình vẽ bên dưới biểu diễn miền nghiệm của bất phương trình nào sau đây?</div><div style="text-align:center; margin:8px 0;"><svg class="fig" viewBox="0 0 320 220" width="300" height="206" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Miền nghiệm bất phương trình">
+  <defs>
+    <pattern id="hatchC5" width="9" height="9" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="9" stroke="#64748b" stroke-width="1.3"/>
+    </pattern>
+    <marker id="arrC5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f172a"/>
+    </marker>
+    <clipPath id="boxC5">
+      <rect x="20" y="15" width="275" height="190"/>
+    </clipPath>
+  </defs>
+  <polygon points="20,15 295,15 295,87.5 60,205 20,205" fill="url(#hatchC5)" clip-path="url(#boxC5)"/>
+  <line x1="20" y1="130" x2="302" y2="130" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arrC5)"/>
+  <line x1="120" y1="208" x2="120" y2="12" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arrC5)"/>
+  <line x1="55" y1="207.5" x2="295" y2="87.5" stroke="#0f172a" stroke-width="2" stroke-dasharray="6 4" clip-path="url(#boxC5)"/>
+  <circle cx="210" cy="130" r="3.6" fill="#0f172a"/>
+  <circle cx="120" cy="175" r="3.6" fill="#0f172a"/>
+  <text x="295" y="146" font-family="Times New Roman, serif" font-style="italic" font-size="14" fill="#0f172a">x</text>
+  <text x="106" y="22" font-family="Times New Roman, serif" font-style="italic" font-size="14" fill="#0f172a">y</text>
+  <text x="106" y="145" font-family="Times New Roman, serif" font-style="italic" font-size="13" fill="#0f172a">O</text>
+  <text x="207" y="147" font-family="Times New Roman, serif" font-size="13" fill="#0f172a">2</text>
+  <text x="98" y="180" font-family="Times New Roman, serif" font-size="13" fill="#0f172a">-1</text>
+</svg></div><div class="st-opts"><div class="st-opt"><b>A.</b> <span class="m"><i>x</i><span class="bin">−</span>2<i>y</i><span class="rel">&gt;</span>2</span></div><div class="st-opt"><b>B.</b> <span class="m"><i>x</i><span class="bin">−</span>2<i>y</i><span class="rel">&lt;</span>2</span></div><div class="st-opt"><b>C.</b> <span class="m"><i>x</i><span class="bin">−</span>2<i>y</i><span class="rel">≥</span>2</span></div><div class="st-opt"><b>D.</b> <span class="m">2<i>x</i><span class="bin">−</span><i>y</i><span class="rel">&gt;</span>2</span></div></div></div>
+<div class="st-q"><div><b>Câu 6.</b> Cho hai góc <span class="m">α</span> và <span class="m">β</span> bù nhau (<span class="m">α<span class="bin">+</span>β<span class="rel">=</span>180°</span>). Khẳng định nào sau đây đúng?</div><div class="st-opts"><div class="st-opt"><b>A.</b> <span class="m"><span class="fn">sin</span>α<span class="rel">=</span>−<span class="fn">sin</span>β</span></div><div class="st-opt"><b>B.</b> <span class="m"><span class="fn">cos</span>α<span class="rel">=</span><span class="fn">cos</span>β</span></div><div class="st-opt"><b>C.</b> <span class="m"><span class="fn">sin</span>α<span class="rel">=</span><span class="fn">sin</span>β</span></div><div class="st-opt"><b>D.</b> <span class="m"><span class="fn">tan</span>α<span class="rel">=</span><span class="fn">tan</span>β</span></div></div></div>
+<div class="st-q"><div><b>Câu 7.</b> Trong tam giác <span class="m"><i>A</i><i>B</i><i>C</i></span> có <span class="m"><i>B</i><i>C</i><span class="rel">=</span><i>a</i></span>, <span class="m"><i>A</i><i>C</i><span class="rel">=</span><i>b</i></span>, <span class="m"><i>A</i><i>B</i><span class="rel">=</span><i>c</i></span> và bán kính đường tròn ngoại tiếp <span class="m"><i>R</i></span>. Khẳng định nào sau đây đúng?</div><div class="st-opts"><div class="st-opt"><b>A.</b> <span class="m"><i>a</i><sup>2</sup><span class="rel">=</span><i>b</i><sup>2</sup><span class="bin">+</span><i>c</i><sup>2</sup><span class="bin">+</span>2<i>b</i><i>c</i><span class="fn">cos</span><i>A</i></span></div><div class="st-opt"><b>B.</b> <span class="m"><i>a</i><sup>2</sup><span class="rel">=</span><i>b</i><sup>2</sup><span class="bin">+</span><i>c</i><sup>2</sup><span class="bin">−</span><i>b</i><i>c</i><span class="fn">cos</span><i>A</i></span></div><div class="st-opt"><b>C.</b> <span class="m"><span class="fr"><span><i>a</i></span><span><span class="fn">sin</span><i>A</i></span></span><span class="rel">=</span><span class="fr"><span><i>b</i></span><span><span class="fn">sin</span><i>B</i></span></span><span class="rel">=</span><span class="fr"><span><i>c</i></span><span><span class="fn">sin</span><i>C</i></span></span><span class="rel">=</span><i>R</i></span></div><div class="st-opt"><b>D.</b> <span class="m"><span class="fr"><span><i>a</i></span><span><span class="fn">sin</span><i>A</i></span></span><span class="rel">=</span><span class="fr"><span><i>b</i></span><span><span class="fn">sin</span><i>B</i></span></span><span class="rel">=</span><span class="fr"><span><i>c</i></span><span><span class="fn">sin</span><i>C</i></span></span><span class="rel">=</span>2<i>R</i></span></div></div></div>
+<div class="st-q"><div><b>Câu 8.</b> Cho hình bình hành <span class="m"><i>A</i><i>B</i><i>C</i><i>D</i></span> tâm <span class="m"><i>O</i></span>. Đẳng thức nào sau đây đúng?</div><div class="st-opts"><div class="st-opt"><b>A.</b> <span class="m"><span class="vec"><i>A</i><i>B</i></span><span class="bin">+</span><span class="vec"><i>A</i><i>D</i></span><span class="rel">=</span><span class="vec"><i>B</i><i>D</i></span></span></div><div class="st-opt"><b>B.</b> <span class="m"><span class="vec"><i>A</i><i>B</i></span><span class="bin">+</span><span class="vec"><i>B</i><i>C</i></span><span class="rel">=</span><span class="vec"><i>C</i><i>A</i></span></span></div><div class="st-opt"><b>C.</b> <span class="m"><span class="vec"><i>A</i><i>B</i></span><span class="bin">+</span><span class="vec"><i>A</i><i>D</i></span><span class="rel">=</span><span class="vec"><i>A</i><i>C</i></span></span></div><div class="st-opt"><b>D.</b> <span class="m"><span class="vec"><i>O</i><i>A</i></span><span class="bin">+</span><span class="vec"><i>O</i><i>B</i></span><span class="rel">=</span><span class="vec">0</span></span></div></div></div>
+<div class="st-q"><div><b>Câu 9.</b> Trong mặt phẳng tọa độ <span class="m"><i>O</i><i>x</i><i>y</i></span>, cho <span class="m"><span class="vec"><i>u</i></span><span class="rel">=</span>4<span class="vec"><i>i</i></span><span class="bin">−</span>3<span class="vec"><i>j</i></span></span>. Tọa độ và độ dài của vectơ <span class="m"><span class="vec"><i>u</i></span></span> lần lượt là:</div><div class="st-opts"><div class="st-opt"><b>A.</b> <span class="m">(−3;4)</span> và <span class="m">5</span></div><div class="st-opt"><b>B.</b> <span class="m">(4;−3)</span> và <span class="m">5</span></div><div class="st-opt"><b>C.</b> <span class="m">(4;3)</span> và <span class="m">7</span></div><div class="st-opt"><b>D.</b> <span class="m">(4;−3)</span> và <span class="m">25</span></div></div></div>
+<div class="st-q"><div><b>Câu 10.</b> Trong mặt phẳng tọa độ <span class="m"><i>O</i><i>x</i><i>y</i></span>, cho tam giác <span class="m"><i>A</i><i>B</i><i>C</i></span> có <span class="m"><i>A</i>(1;−2)</span>, <span class="m"><i>B</i>(4;5)</span> và <span class="m"><i>C</i>(−2;3)</span>. Trọng tâm <span class="m"><i>G</i></span> của tam giác <span class="m"><i>A</i><i>B</i><i>C</i></span> có tọa độ là:</div><div class="st-opts"><div class="st-opt"><b>A.</b> <span class="m"><i>G</i>(1;2)</span></div><div class="st-opt"><b>B.</b> <span class="m"><i>G</i>(3;6)</span></div><div class="st-opt"><b>C.</b> <span class="m"><i>G</i>(1;3)</span></div><div class="st-opt"><b>D.</b> <span class="m"><i>G</i>(2;2)</span></div></div></div>
+<div class="st-q"><div><b>Câu 11.</b> Cho số gần đúng <span class="m"><i>a</i><span class="rel">=</span>24756</span> với độ chính xác <span class="m"><i>d</i><span class="rel">=</span>300</span>. Số quy tròn của <span class="m"><i>a</i></span> là:</div><div class="st-opts"><div class="st-opt"><b>A.</b> <span class="m">24700</span></div><div class="st-opt"><b>B.</b> <span class="m">24800</span></div><div class="st-opt"><b>C.</b> <span class="m">25000</span></div><div class="st-opt"><b>D.</b> <span class="m">24000</span></div></div></div>
+<div class="st-q"><div><b>Câu 12.</b> Cho mẫu số liệu về số sách mượn trong tuần của <span class="m">9</span> học sinh: <span class="m">3;5;4;7;6;8;2;5;9</span>. Khoảng biến thiên <span class="m"><i>R</i></span> và trung vị <span class="m"><i>M</i><sub><i>e</i></sub></span> của mẫu số liệu lần lượt là:</div><div class="st-opts"><div class="st-opt"><b>A.</b> <span class="m"><i>R</i><span class="rel">=</span>7</span> và <span class="m"><i>M</i><sub><i>e</i></sub><span class="rel">=</span>5</span></div><div class="st-opt"><b>B.</b> <span class="m"><i>R</i><span class="rel">=</span>6</span> và <span class="m"><i>M</i><sub><i>e</i></sub><span class="rel">=</span>5</span></div><div class="st-opt"><b>C.</b> <span class="m"><i>R</i><span class="rel">=</span>7</span> và <span class="m"><i>M</i><sub><i>e</i></sub><span class="rel">=</span>6</span></div><div class="st-opt"><b>D.</b> <span class="m"><i>R</i><span class="rel">=</span>9</span> và <span class="m"><i>M</i><sub><i>e</i></sub><span class="rel">=</span>5</span></div></div></div>
+<div class="st-part">PHẦN II. Câu trắc nghiệm Đúng / Sai</div>
+<div class="st-q"><div><b>Câu 1.</b> Cho tam giác <span class="m"><i>A</i><i>B</i><i>C</i></span> có độ dài ba cạnh <span class="m"><i>B</i><i>C</i><span class="rel">=</span><i>a</i><span class="rel">=</span>7</span>, <span class="m"><i>A</i><i>C</i><span class="rel">=</span><i>b</i><span class="rel">=</span>5</span>, <span class="m"><i>A</i><i>B</i><span class="rel">=</span><i>c</i><span class="rel">=</span>3</span>. Xét tính đúng sai của các khẳng định sau:</div><div class="st-tf"><div class="st-tf-row"><b>a)</b> <span class="m"><span class="fn">cos</span><i>A</i><span class="rel">=</span><span class="fr"><span><i>b</i><sup>2</sup><span class="bin">+</span><i>c</i><sup>2</sup><span class="bin">−</span><i>a</i><sup>2</sup></span><span>2<i>b</i><i>c</i></span></span></span>.</div><div class="st-tf-row"><b>b)</b> Nửa chu vi của tam giác <span class="m"><i>A</i><i>B</i><i>C</i></span> là <span class="m"><i>p</i><span class="rel">=</span>15</span>.</div><div class="st-tf-row"><b>c)</b> Số đo góc <span class="m"><i>A</i></span> bằng <span class="m">120°</span>.</div><div class="st-tf-row"><b>d)</b> Diện tích tam giác <span class="m"><i>A</i><i>B</i><i>C</i></span> là <span class="m"><i>S</i><span class="rel">=</span><span class="fr"><span>15<span class="sq">√<span class="rad">3</span></span></span><span>4</span></span></span> và bán kính đường tròn ngoại tiếp là <span class="m"><i>R</i><span class="rel">=</span><span class="fr"><span>7<span class="sq">√<span class="rad">3</span></span></span><span>3</span></span></span>.</div></div></div>
+<div class="st-q"><div><b>Câu 2.</b> Điểm kiểm tra môn Toán của <span class="m">10</span> học sinh tổ 1 được ghi lại như sau: <span class="m">5;6;6;7;7;8;8;8;9;10</span>. Xét tính đúng sai của các khẳng định sau:</div><div class="st-tf"><div class="st-tf-row"><b>a)</b> Cỡ mẫu là <span class="m"><i>n</i><span class="rel">=</span>10</span> và mốt của mẫu số liệu là <span class="m"><i>M</i><sub><i>o</i></sub><span class="rel">=</span>8</span>.</div><div class="st-tf-row"><b>b)</b> Số trung bình cộng của mẫu số liệu là <span class="m"><span class="ovl"><i>x</i></span><span class="rel">=</span>7,4</span>.</div><div class="st-tf-row"><b>c)</b> Trung vị của mẫu số liệu là <span class="m"><i>M</i><sub><i>e</i></sub><span class="rel">=</span>7</span>.</div><div class="st-tf-row"><b>d)</b> Khoảng tứ phân vị <span class="m">Δ<sub><i>Q</i></sub><span class="rel">=</span>2</span> và phương sai <span class="m"><i>s</i><sup>2</sup><span class="rel">=</span>2,04</span>.</div></div></div>
+<div class="st-part">PHẦN III. Câu trắc nghiệm Trả lời ngắn</div>
+<div class="st-q"><div><b>Câu 1.</b> Cho hai tập hợp <span class="m"><i>A</i><span class="rel">=</span>[−3;4)</span> và <span class="m"><i>B</i><span class="rel">=</span>(1;7]</span>. Tập hợp <span class="m"><i>A</i>∖<i>B</i></span> có bao nhiêu phần tử là số nguyên?</div><div class="st-sa">Đáp số: ………………</div></div>
+<div class="st-q"><div><b>Câu 2.</b> Lớp 10A có <span class="m">45</span> học sinh, trong đó có <span class="m">22</span> em thích môn Toán, <span class="m">19</span> em thích môn Vật lí, <span class="m">17</span> em thích môn Hóa học. Biết có <span class="m">8</span> em thích cả Toán và Vật lí, <span class="m">7</span> em thích cả Vật lí và Hóa học, <span class="m">6</span> em thích cả Toán và Hóa học, và <span class="m">5</span> em không thích môn nào trong ba môn trên. Hỏi có bao nhiêu học sinh thích cả ba môn Toán, Vật lí và Hóa học?</div><div class="st-sa">Đáp số: ………………</div></div>
+<div class="st-q"><div><b>Câu 3.</b> Hai chiếc tàu thủy cùng xuất phát từ vị trí <span class="m"><i>A</i></span>, đi thẳng theo hai hướng tạo với nhau một góc <span class="m">60°</span> (như hình vẽ). Tàu thứ nhất đi được quãng đường <span class="m"><i>A</i><i>B</i><span class="rel">=</span>15<span class="rm"> km</span></span>, tàu thứ hai đi được quãng đường <span class="m"><i>A</i><i>C</i><span class="rel">=</span>40<span class="rm"> km</span></span>. Khi đó hai tàu cách nhau bao nhiêu kilômét?</div><div style="text-align:center; margin:8px 0;"><svg class="fig" viewBox="0 0 360 190" width="320" height="169" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hai tàu thủy xuất phát từ A">
+  <defs>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1d4ed8"/>
+    </marker>
+  </defs>
+  <path d="M 90 145 A 30 30 0 0 0 75 119" fill="none" stroke="#475569" stroke-width="1.4"/>
+  <line x1="60" y1="145" x2="110" y2="58" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arrBlue)"/>
+  <line x1="60" y1="145" x2="304" y2="145" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arrBlue)"/>
+  <line x1="112" y1="54" x2="310" y2="145" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4"/>
+  <circle cx="60" cy="145" r="4" fill="#0f172a"/>
+  <circle cx="112" cy="54" r="4" fill="#1d4ed8"/>
+  <circle cx="310" cy="145" r="4" fill="#1d4ed8"/>
+  <text x="44" y="156" font-family="Times New Roman, serif" font-style="italic" font-weight="bold" font-size="14" fill="#0f172a">A</text>
+  <text x="108" y="42" font-family="Times New Roman, serif" font-style="italic" font-weight="bold" font-size="14" fill="#0f172a">B</text>
+  <text x="320" y="152" font-family="Times New Roman, serif" font-style="italic" font-weight="bold" font-size="14" fill="#0f172a">C</text>
+  <text x="64" y="102" transform="rotate(-60 76 102)" font-family="Times New Roman, serif" font-size="13" fill="#0f172a">15 km</text>
+  <text x="172" y="164" font-family="Times New Roman, serif" font-size="13" fill="#0f172a">40 km</text>
+  <text x="95" y="136" font-family="Times New Roman, serif" font-size="13" fill="#0f172a">60°</text>
+  <text x="206" y="86" font-family="Times New Roman, serif" font-style="italic" font-size="13" fill="#dc2626">BC = ?</text>
+</svg></div><div class="st-sa">Đáp số: ………………</div></div>
+<div class="st-q"><div><b>Câu 4.</b> Trong mặt phẳng tọa độ <span class="m"><i>O</i><i>x</i><i>y</i></span>, cho ba điểm <span class="m"><i>A</i>(1;2)</span>, <span class="m"><i>B</i>(4;6)</span> và <span class="m"><i>C</i>(2;−1)</span>. Biết điểm <span class="m"><i>D</i>(<i>a</i>;<i>b</i>)</span> thỏa mãn tứ giác <span class="m"><i>A</i><i>B</i><i>C</i><i>D</i></span> là hình bình hành. Tính giá trị biểu thức <span class="m"><i>T</i><span class="rel">=</span>2<i>a</i><span class="bin">−</span><i>b</i></span>.</div><div class="st-sa">Đáp số: ………………</div></div>
+<div class="st-part">PHẦN IV. Tự luận</div>
+<div class="st-q"><div><b>Câu 1.</b> <b>Bài toán tối ưu thực tế (1,0 điểm):</b> Một cơ sở làm bánh dự định sản xuất hai loại bánh <span class="m"><i>X</i></span> và <span class="m"><i>Y</i></span>. Để làm <span class="m">1<span class="rm"> kg</span></span> bánh loại <span class="m"><i>X</i></span> cần <span class="m">2<span class="rm"> kg</span></span> bột mì và <span class="m">1<span class="rm"> kg</span></span> đường; để làm <span class="m">1<span class="rm"> kg</span></span> bánh loại <span class="m"><i>Y</i></span> cần <span class="m">1<span class="rm"> kg</span></span> bột mì và <span class="m">2<span class="rm"> kg</span></span> đường. Biết cơ sở chỉ có tối đa <span class="m">8<span class="rm"> kg</span></span> bột mì và <span class="m">10<span class="rm"> kg</span></span> đường. Tiền lãi thu được khi bán <span class="m">1<span class="rm"> kg</span></span> bánh loại <span class="m"><i>X</i></span> là <span class="m">40</span> nghìn đồng và <span class="m">1<span class="rm"> kg</span></span> bánh loại <span class="m"><i>Y</i></span> là <span class="m">50</span> nghìn đồng.<br>Hãy thiết lập hệ bất phương trình bậc nhất hai ẩn mô tả điều kiện sản xuất và tìm số kilôgam bánh mỗi loại cần sản xuất để cơ sở thu được tiền lãi lớn nhất.</div></div>
+<div class="st-q"><div><b>Câu 2.</b> <b>Vectơ và Các phép toán (0,5 điểm):</b> Cho bốn điểm <span class="m"><i>A</i>,<i>B</i>,<i>C</i>,<i>D</i></span> bất kì và gọi <span class="m"><i>M</i>,<i>N</i></span> lần lượt là trung điểm của hai đoạn thẳng <span class="m"><i>A</i><i>B</i></span> và <span class="m"><i>C</i><i>D</i></span>. Chứng minh rằng <span class="m"><span class="vec"><i>A</i><i>B</i></span><span class="bin">+</span><span class="vec"><i>C</i><i>D</i></span><span class="rel">=</span><span class="vec"><i>A</i><i>D</i></span><span class="bin">+</span><span class="vec"><i>C</i><i>B</i></span></span> và <span class="m">2<span class="vec"><i>M</i><i>N</i></span><span class="rel">=</span><span class="vec"><i>A</i><i>C</i></span><span class="bin">+</span><span class="vec"><i>B</i><i>D</i></span></span>.</div></div><footer class="exam-author-footer">ÔN TẬP CUỐI HỌC KÌ I – NĂM HỌC 2026 – 2027</footer>
+  </div>
+
+  <!-- =================================================================
+       ỨNG DỤNG THI ONLINE TƯƠNG TÁC (Hiện ngay khi JS kích hoạt)
+       ================================================================= -->
+  <div id="appInteractive">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <span class="brand-title-text">Đề Thử HKI • Toán 10</span>
+          <span class="badge-code">DE_THU_01_TB_KHA</span>
+        </div>
+        <div class="hud">
+          <div class="hud-pill" id="progressPill">Đã làm: <span><span id="doneCount">0</span>/20</span></div>
+          <div class="hud-pill" id="timerPill">⏱ <span id="timerText">90:00</span></div>
+          <button type="button" class="btn btn-primary" id="submitBtn">📝 Nộp bài</button>
+          <button type="button" class="btn btn-outline" id="resetBtn" style="display:none;">🔄 Làm lại</button>
+        </div>
+      </div>
+    </header>
+
+    <div class="container">
+      <main id="examMain">
+        <section class="exam-header" id="candidateCard">
+          <div class="header-grid">
+            <div>
+              <div style="font-weight:700;">TỔ TOÁN – TRƯỜNG THPT VÀ THPT TÂY SƠN</div><div style="font-weight:700; text-decoration:underline;">ÔN TẬP CUỐI HỌC KÌ I – NĂM HỌC 2026 – 2027</div><div style="font-size:0.86rem; color:var(--muted); margin-top:4px;">(Đề gồm 20 câu)</div>
+            </div>
+            <div>
+              <div style="font-weight:700;">ĐỀ KIỂM TRA THỬ CUỐI HỌC KÌ I – ĐỀ SỐ 01 (MỨC ĐỘ TB – KHÁ)</div>
+              <div style="font-weight:700;">MÔN: TOÁN – LỚP 10</div>
+              <div style="font-size:0.88rem; color:var(--muted);">Bám sát Khung Ma trận &amp; Bản đặc tả mới • Thời gian làm bài: 90 phút</div>
+              <div style="font-size:0.86rem; font-style:italic;">Thời gian làm bài: 90 phút</div>
+            </div>
+          </div>
+          <div class="student-inputs">
+            <div class="field-group">
+              <label for="studentClass">Lớp <span style="color:var(--danger)">*</span></label>
+              <select id="studentClass" class="field-control"><option value="">-- Chọn lớp của em --</option><option value="10A9">10A9</option><option value="10A10">10A10</option></select>
+            </div>
+            <div class="field-group">
+              <label for="studentNameSelect">Họ và tên học sinh <span style="color:var(--danger)">*</span></label>
+              <select id="studentNameSelect" class="field-control">
+                <option value="">-- Chọn lớp trước rồi chọn tên --</option>
+              </select>
+              <input type="text" id="studentName" class="field-control" placeholder="Nhập họ và tên..." style="display:none; margin-top:8px;">
+            </div>
+          </div>
+        </section>
+
+        <section class="result-banner" id="resultBanner">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <div>
+              <div style="font-size:0.84rem; font-weight:700; color:var(--muted);">KẾT QUẢ BÀI LÀM</div>
+              <div class="score-big" id="totalScoreText">0,00 / 7,00 điểm</div>
+            </div>
+            <div id="timeSpentText" style="font-weight:600; color:var(--muted); font-size:0.9rem;"></div>
+          </div>
+          <div class="score-breakdown" id="scoreBreakdown"></div>
+          <div class="gs-status" id="gsStatusBox">
+            <span id="gsStatusMsg"></span>
+            <button type="button" class="btn btn-outline" id="gsRetryBtn" style="display:none; padding:4px 10px; font-size:0.82rem;">🔄 Gửi lại điểm</button>
+          </div>
+        </section>
+
+        <div id="questionsRoot">
+          <div class="section-header"><h2>PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn</h2><p>Thí sinh trả lời từ câu 1 đến câu 12. Mỗi câu hỏi chỉ chọn một phương án (0,25 điểm/câu).</p></div>
+<div class="q-card" id="p1-q0"><div class="q-head"><span class="q-num">Câu 1</span><span class="q-status" id="st-p1-q0"></span></div><div class="q-body-flex"><div class="q-stem">Trong các câu sau, câu nào là một mệnh đề toán học?</div></div><div class="mc-grid"><div class="mc-opt" id="opt-p1-q0-0" data-qidx="0" data-oidx="0"><span class="opt-letter">A</span><span>Hôm nay trời nhiều mây quá!</span></div><div class="mc-opt" id="opt-p1-q0-1" data-qidx="0" data-oidx="1"><span class="opt-letter">B</span><span>Số <span class="m mx" data-disp="0" data-latex="17">17</span> là số nguyên tố.</span></div><div class="mc-opt" id="opt-p1-q0-2" data-qidx="0" data-oidx="2"><span class="opt-letter">C</span><span>Bạn đã ôn tập xong chương Vectơ chưa?</span></div><div class="mc-opt" id="opt-p1-q0-3" data-qidx="0" data-oidx="3"><span class="opt-letter">D</span><span><span class="m mx" data-disp="0" data-latex="2x + 1 &gt; 5">2<i>x</i><span class="bin">+</span>1<span class="rel">&gt;</span>5</span>.</span></div></div><button type="button" class="btn btn-sol" id="btn-sol-p1-q0" data-sol-for="p1-q0" style="display:none;">📖 Xem lời giải chi tiết</button><div class="sol-box" id="sol-p1-q0"><div class="sol-title">💡 Lời giải chi tiết:</div>Câu B là khẳng định đúng (tính đúng sai xác định) nên là mệnh đề toán học. Chọn B.</div></div>
+<div class="q-card" id="p1-q1"><div class="q-head"><span class="q-num">Câu 2</span><span class="q-status" id="st-p1-q1"></span></div><div class="q-body-flex"><div class="q-stem">Cho mệnh đề <span class="m mx" data-disp="0" data-latex="P: &quot;\forall x \in \mathbb{R}, x^2 + 1 \ge 2x&quot;"><i>P</i>:&quot;∀<i>x</i><span class="rel">∈</span>ℝ,<i>x</i><sup>2</sup><span class="bin">+</span>1<span class="rel">≥</span>2<i>x</i>&quot;</span>. Mệnh đề phủ định của <span class="m mx" data-disp="0" data-latex="P"><i>P</i></span> là:</div></div><div class="mc-grid"><div class="mc-opt" id="opt-p1-q1-0" data-qidx="1" data-oidx="0"><span class="opt-letter">A</span><span><span class="m mx" data-disp="0" data-latex="\exists x \in \mathbb{R}, x^2 + 1 &lt; 2x">∃<i>x</i><span class="rel">∈</span>ℝ,<i>x</i><sup>2</sup><span class="bin">+</span>1<span class="rel">&lt;</span>2<i>x</i></span></span></div><div class="mc-opt" id="opt-p1-q1-1" data-qidx="1" data-oidx="1"><span class="opt-letter">B</span><span><span class="m mx" data-disp="0" data-latex="\exists x \in \mathbb{R}, x^2 + 1 \le 2x">∃<i>x</i><span class="rel">∈</span>ℝ,<i>x</i><sup>2</sup><span class="bin">+</span>1<span class="rel">≤</span>2<i>x</i></span></span></div><div class="mc-opt" id="opt-p1-q1-2" data-qidx="1" data-oidx="2"><span class="opt-letter">C</span><span><span class="m mx" data-disp="0" data-latex="\forall x \in \mathbb{R}, x^2 + 1 &lt; 2x">∀<i>x</i><span class="rel">∈</span>ℝ,<i>x</i><sup>2</sup><span class="bin">+</span>1<span class="rel">&lt;</span>2<i>x</i></span></span></div><div class="mc-opt" id="opt-p1-q1-3" data-qidx="1" data-oidx="3"><span class="opt-letter">D</span><span><span class="m mx" data-disp="0" data-latex="\exists x \in \mathbb{R}, x^2 + 1 &gt; 2x">∃<i>x</i><span class="rel">∈</span>ℝ,<i>x</i><sup>2</sup><span class="bin">+</span>1<span class="rel">&gt;</span>2<i>x</i></span></span></div></div><button type="button" class="btn btn-sol" id="btn-sol-p1-q1" data-sol-for="p1-q1" style="display:none;">📖 Xem lời giải chi tiết</button><div class="sol-box" id="sol-p1-q1"><div class="sol-title">💡 Lời giải chi tiết:</div>Phủ định của <span class="m mx" data-disp="0" data-latex="\forall">∀</span> là <span class="m mx" data-disp="0" data-latex="\exists">∃</span>, và phủ định của <span class="m mx" data-disp="0" data-latex="\ge"><span class="rel">≥</span></span> là <span class="m mx" data-disp="0" data-latex="&lt;"><span class="rel">&lt;</span></span>. Vậy <span class="m mx" data-disp="0" data-latex="\overline{P}: &quot;\exists x \in \mathbb{R}, x^2 + 1 &lt; 2x&quot;"><span class="ovl"><i>P</i></span>:&quot;∃<i>x</i><span class="rel">∈</span>ℝ,<i>x</i><sup>2</sup><span class="bin">+</span>1<span class="rel">&lt;</span>2<i>x</i>&quot;</span>. Chọn A.</div></div>
+<div class="q-card" id="p1-q2"><div class="q-head"><span class="q-num">Câu 3</span><span class="q-status" id="st-p1-q2"></span></div><div class="q-body-flex"><div class="q-stem">Cho hai tập hợp <span class="m mx" data-disp="0" data-latex="A = \{1; 2; 3; 5; 7\}"><i>A</i><span class="rel">=</span>{1;2;3;5;7}</span> và <span class="m mx" data-disp="0" data-latex="B = \{2; 4; 5; 6; 8\}"><i>B</i><span class="rel">=</span>{2;4;5;6;8}</span>. Tập hợp <span class="m mx" data-disp="0" data-latex="A \setminus B"><i>A</i>∖<i>B</i></span> là:</div></div><div class="mc-grid"><div class="mc-opt" id="opt-p1-q2-0" data-qidx="2" data-oidx="0"><span class="opt-letter">A</span><span><span class="m mx" data-disp="0" data-latex="\{2; 5\}">{2;5}</span></span></div><div class="mc-opt" id="opt-p1-q2-1" data-qidx="2" data-oidx="1"><span class="opt-letter">B</span><span><span class="m mx" data-disp="0" data-latex="\{1; 3; 7\}">{1;3;7}</span></span></div><div class="mc-opt" id="opt-p1-q2-2" data-qidx="2" data-oidx="2"><span class="opt-letter">C</span><span><span class="m mx" data-disp="0" data-latex="\{4; 6; 8\}">{4;6;8}</span></span></div><div class="mc-opt" id="opt-p1-q2-3" data-qidx="2" data-oidx="3"><span class="opt-letter">D</span><span><span class="m mx" data-disp="0" data-latex="\{1; 2; 3; 4; 5; 6; 7; 8\}">{1;2;3;4;5;6;7;8}</span></span></div></div><button type="button" class="btn btn-sol" id="btn-sol-p1-q2" data-sol-for="p1-q2" style="display:none;">📖 Xem lời giải chi tiết</button><div class="sol-box" id="sol-p1-q2"><div class="sol-title">💡 Lời giải chi tiết:</div><span class="m mx" data-disp="0" data-latex="A \setminus B"><i>A</i>∖<i>B</i></span> gồm các phần tử thuộc <span class="m mx" data-disp="0" data-latex="A"><i>A</i></span> nhưng không thuộc <span class="m mx" data-disp="0" data-latex="B"><i>B</i></span>, suy ra <span class="m mx" data-disp="0" data-latex="A \setminus B = \{1; 3; 7\}"><i>A</i>∖<i>B</i><span class="rel">=</span>{1;3;7}</span>. Chọn B.</div></div>
+<div class="q-card" id="p1-q3"><div class="q-head"><span class="q-num">Câu 4</span><span class="q-status" id="st-p1-q3"></span></div><div class="q-body-flex"><div class="q-stem">Cặp số <span class="m mx" data-disp="0" data-latex="(x; y)">(<i>x</i>;<i>y</i>)</span> nào sau đây là một nghiệm của bất phương trình <span class="m mx" data-disp="0" data-latex="3x - 2y &lt; 5">3<i>x</i><span class="bin">−</span>2<i>y</i><span class="rel">&lt;</span>5</span>?</div></div><div class="mc-grid"><div class="mc-opt" id="opt-p1-q3-0" data-qidx="3" data-oidx="0"><span class="opt-letter">A</span><span><span class="m mx" data-disp="0" data-latex="(3; 1)">(3;1)</span></span></div><div class="mc-opt" id="opt-p1-q3-1" data-qidx="3" data-oidx="1"><span class="opt-letter">B</span><span><span class="m mx" data-disp="0" data-latex="(2; 0)">(2;0)</span></span></div><div class="mc-opt" id="opt-p1-q3-2" data-qidx="3" data-oidx="2"><span class="opt-letter">C</span><span><span class="m mx" data-disp="0" data-latex="(1; -1)">(1;−1)</span></span></div><div class="mc-opt" id="opt-p1-q3-3" data-qidx="3" data-oidx="3"><span class="opt-letter">D</span><span><span class="m mx" data-disp="0" data-latex="(2; 1)">(2;1)</span></span></div></div><button type="button" class="btn btn-sol" id="btn-sol-p1-q3" data-sol-for="p1-q3" style="display:none;">📖 Xem lời giải chi tiết</button><div class="sol-box" id="sol-p1-q3"><div class="sol-title">💡 Lời giải chi tiết:</div>Thay <span class="m mx" data-disp="0" data-latex="(2; 1)">(2;1)</span> vào vế trái: <span class="m mx" data-disp="0" data-latex="3 \cdot 2 - 2 \cdot 1 = 4 &lt; 5">3·2<span class="bin">−</span>2·1<span class="rel">=</span>4<span class="rel">&lt;</span>5</span> (đúng). Các cặp còn lại cho giá trị <span class="m mx" data-disp="0" data-latex="3x - 2y \ge 5">3<i>x</i><span class="bin">−</span>2<i>y</i><span class="rel">≥</span>5</span>. Chọn D.</div></div>
+<div class="q-card" id="p1-q4"><div class="q-head"><span class="q-num">Câu 5</span><span class="q-status" id="st-p1-q4"></span></div><div class="q-body-flex"><div class="q-stem">Phần không bị gạch chéo (không kể bờ đường thẳng nét đứt) ở hình vẽ bên dưới biểu diễn miền nghiệm của bất phương trình nào sau đây?</div><div class="q-fig"><div style="text-align:center; margin:8px 0;"><svg class="fig" viewBox="0 0 320 220" width="300" height="206" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Miền nghiệm bất phương trình">
+  <defs>
+    <pattern id="hatchC5" width="9" height="9" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="9" stroke="#64748b" stroke-width="1.3"/>
+    </pattern>
+    <marker id="arrC5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#0f172a"/>
+    </marker>
+    <clipPath id="boxC5">
+      <rect x="20" y="15" width="275" height="190"/>
+    </clipPath>
+  </defs>
+  <polygon points="20,15 295,15 295,87.5 60,205 20,205" fill="url(#hatchC5)" clip-path="url(#boxC5)"/>
+  <line x1="20" y1="130" x2="302" y2="130" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arrC5)"/>
+  <line x1="120" y1="208" x2="120" y2="12" stroke="#0f172a" stroke-width="1.6" marker-end="url(#arrC5)"/>
+  <line x1="55" y1="207.5" x2="295" y2="87.5" stroke="#0f172a" stroke-width="2" stroke-dasharray="6 4" clip-path="url(#boxC5)"/>
+  <circle cx="210" cy="130" r="3.6" fill="#0f172a"/>
+  <circle cx="120" cy="175" r="3.6" fill="#0f172a"/>
+  <text x="295" y="146" font-family="Times New Roman, serif" font-style="italic" font-size="14" fill="#0f172a">x</text>
+  <text x="106" y="22" font-family="Times New Roman, serif" font-style="italic" font-size="14" fill="#0f172a">y</text>
+  <text x="106" y="145" font-family="Times New Roman, serif" font-style="italic" font-size="13" fill="#0f172a">O</text>
+  <text x="207" y="147" font-family="Times New Roman, serif" font-size="13" fill="#0f172a">2</text>
+  <text x="98" y="180" font-family="Times New Roman, serif" font-size="13" fill="#0f172a">-1</text>
+</svg></div></div></div><div class="mc-grid"><div class="mc-opt" id="opt-p1-q4-0" data-qidx="4" data-oidx="0"><span class="opt-letter">A</span><span><span class="m mx" data-disp="0" data-latex="x - 2y &gt; 2"><i>x</i><span class="bin">−</span>2<i>y</i><span class="rel">&gt;</span>2</span></span></div><div class="mc-opt" id="opt-p1-q4-1" data-qidx="4" data-oidx="1"><span class="opt-letter">B</span><span><span class="m mx" data-disp="0" data-latex="x - 2y &lt; 2"><i>x</i><span class="bin">−</span>2<i>y</i><span class="rel">&lt;</span>2</span></span></div><div class="mc-opt" id="opt-p1-q4-2" data-qidx="4" data-oidx="2"><span class="opt-letter">C</span><span><span class="m mx" data-disp="0" data-latex="x - 2y \ge 2"><i>x</i><span class="bin">−</span>2<i>y</i><span class="rel">≥</span>2</span></span></div><div class="mc-opt" id="opt-p1-q4-3" data-qidx="4" data-oidx="3"><span class="opt-letter">D</span><span><span class="m mx" data-disp="0" data-latex="2x - y &gt; 2">2<i>x</i><span class="bin">−</span><i>y</i><span class="rel">&gt;</span>2</span></span></div></div><button type="button" class="btn btn-sol" id="btn-sol-p1-q4" data-sol-for="p1-q4" style="display:none;">📖 Xem lời giải chi tiết</button><div class="sol-box" id="sol-p1-q4"><div class="sol-title">💡 Lời giải chi tiết:</div>Đường thẳng bờ nét đứt qua <span class="m mx" data-disp="0" data-latex="(2; 0)">(2;0)</span> và <span class="m mx" data-disp="0" data-latex="(0; -1)">(0;−1)</span> có phương trình <span class="m mx" data-disp="0" data-latex="x - 2y = 2"><i>x</i><span class="bin">−</span>2<i>y</i><span class="rel">=</span>2</span>. Gốc <span class="m mx" data-disp="0" data-latex="O(0; 0)"><i>O</i>(0;0)</span> nằm ở phần bị gạch nên không thuộc miền nghiệm; do <span class="m mx" data-disp="0" data-latex="0 - 2 \cdot 0 = 0 &lt; 2">0<span class="bin">−</span>2·0<span class="rel">=</span>0<span class="rel">&lt;</span>2</span> nên miền nghiệm là <span class="m mx" data-disp="0" data-latex="x - 2y &gt; 2"><i>x</i><span class="bin">−</span>2<i>y</i><span class="rel">&gt;</span>2</span>. Chọn A.</div></div>
+<div class="q-card" id="p1-q5"><div class="q-head"><span class="q-num">Câu 6</span><span class="q-status" id="st-p1-q5"></span></div><div class="q-body-flex"><div class="q-stem">Cho hai góc <span class="m mx" data-disp="0" data-latex="\alpha">α</span> và <span class="m mx" data-disp="0" data-latex="\beta">β</span> bù nhau (<span class="m mx" data-disp="0" data-latex="\alpha + \beta = 180^\circ">α<span class="bin">+</span>β<span class="rel">=</span>180°</span>). Khẳng định nào sau đây đúng?</div></div><div class="mc-grid"><div class="mc-opt" id="opt-p1-q5-0" data-qidx="5" data-oidx="0"><span class="opt-letter">A</span><span><span class="m mx" data-disp="0" data-latex="\sin \alpha = -\sin \beta"><span class="fn">sin</span>α<span class="rel">=</span>−<span class="fn">sin</span>β</span></span></div><div class="mc-opt" id="opt-p1-q5-1" data-qidx="5" data-oidx="1"><span class="opt-letter">B</span><span><span class="m mx" data-disp="0" data-latex="\cos \alpha = \cos \beta"><span class="fn">cos</span>α<span class="rel">=</span><span class="fn">cos</span>β</span></span></div><div class="mc-opt" id="opt-p1-q5-2" data-qidx="5" data-oidx="2"><span class="opt-letter">C</span><span><span class="m mx" data-disp="0" data-latex="\sin \alpha = \sin \beta"><span class="fn">sin</span>α<span class="rel">=</span><span class="fn">sin</span>β</span></span></div><div class="mc-opt" id="opt-p1-q5-3" data-qidx="5" data-oidx="3"><span class="opt-letter">D</span><span><span class="m mx" data-disp="0" data-latex="\tan \alpha = \tan \beta"><span class="fn">tan</span>α<span class="rel">=</span><span class="fn">tan</span>β</span></span></div></div><button type="button" class="btn btn-sol" id="btn-sol-p1-q5" data-sol-for="p1-q5" style="display:none;">📖 Xem lời giải chi tiết</button><div class="sol-box" id="sol-p1-q5"><div class="sol-title">💡 Lời giải chi tiết:</div>Hai góc bù nhau có <span class="m mx" data-disp="0" data-latex="\sin \alpha = \sin \beta"><span class="fn">sin</span>α<span class="rel">=</span><span class="fn">sin</span>β</span>. Chọn C.</div></div>
+<div class="q-card" id="p1-q6"><div class="q-head"><span class="q-num">Câu 7</span><span class="q-status" id="st-p1-q6"></span></div><div class="q-body-flex"><div class="q-stem">Trong tam giác <span class="m mx" data-disp="0" data-latex="ABC"><i>A</i><i>B</i><i>C</i></span> có <span class="m mx" data-disp="0" data-latex="BC = a"><i>B</i><i>C</i><span class="rel">=</span><i>a</i></span>, <span class="m mx" data-disp="0" data-latex="AC = b"><i>A</i><i>C</i><span class="rel">=</span><i>b</i></span>, <span class="m mx" data-disp="0" data-latex="AB = c"><i>A</i><i>B</i><span class="rel">=</span><i>c</i></span> và bán kính đường tròn ngoại tiếp <span class="m mx" data-disp="0" data-latex="R"><i>R</i></span>. Khẳng định nào sau đây đúng?</div></div><div class="mc-grid"><div class="mc-opt" id="opt-p1-q6-0" data-qidx="6" data-oidx="0"><span class="opt-letter">A</span><span><span class="m mx" data-disp="0" data-latex="a^2 = b^2 + c^2 + 2bc\cos A"><i>a</i><sup>2</sup><span class="rel">=</span><i>b</i><sup>2</sup><span class="bin">+</span><i>c</i><sup>2</sup><span class="bin">+</span>2<i>b</i><i>c</i><span class="fn">cos</span><i>A</i></span></span></div><div class="mc-opt" id="opt-p1-q6-1" data-qidx="6" data-oidx="1"><span class="opt-letter">B</span><span><span class="m mx" data-disp="0" data-latex="a^2 = b^2 + c^2 - bc\cos A"><i>a</i><sup>2</sup><span class="rel">=</span><i>b</i><sup>2</sup><span class="bin">+</span><i>c</i><sup>2</sup><span class="bin">−</span><i>b</i><i>c</i><span class="fn">cos</span><i>A</i></span></span></div><div class="mc-opt" id="opt-p1-q6-2" data-qidx="6" data-oidx="2"><span class="opt-letter">C</span><span><span class="m mx" data-disp="0" data-latex="\dfrac{a}{\sin A} = \dfrac{b}{\sin B} = \dfrac{c}{\sin C} = R"><span class="fr"><span><i>a</i></span><span><span class="fn">sin</span><i>A</i></span></span><span class="rel">=</span><span class="fr"><span><i>b</i></span><span><span class="fn">sin</span><i>B</i></span></span><span class="rel">=</span><span class="fr"><span><i>c</i></span><span><span class="fn">sin</span><i>C</i></span></span><span class="rel">=</span><i>R</i></span></span></div><div class="mc-opt" id="opt-p1-q6-3" data-qidx="6" data-oidx="3"><span class="opt-letter">D</span><span><span class="m mx" data-disp="0" data-latex="\dfrac{a}{\sin A} = \dfrac{b}{\sin B} = \dfrac{c}{\sin C} = 2R"><span class="fr"><span><i>a</i></span><span><span class="fn">sin</span><i>A</i></span></span><span class="rel">=</span><span class="fr"><span><i>b</i></span><span><span class="fn">sin</span><i>B</i></span></span><span class="rel">=</span><span class="fr"><span><i>c</i></span><span><span class="fn">sin</span><i>C</i></span></span><span class="rel">=</span>2<i>R</i></span></span></div></div><button type="button" class="btn btn-sol" id="btn-sol-p1-q6" data-sol-for="p1-q6" style="display:none;">📖 Xem lời giải chi tiết</button><div class="sol-box" id="sol-p1-q6"><div class="sol-title">💡 Lời giải chi tiết:</div>Theo định lí sin trong tam giác <span class="m mx" data-disp="0" data-latex="ABC"><i>A</i><i>B</i><i>C</i></span>: <span class="m mx" data-disp="0" data-latex="\dfrac{a}{\sin A} = \dfrac{b}{\sin B} = \dfrac{c}{\sin C} = 2R"><span class="fr"><span><i>a</i></span><span><span class="fn">sin</span><i>A</i></span></span><span class="rel">=</span><span class="fr"><span><i>b</i></span><span><span class="fn">sin</span><i>B</i></span></span><span class="rel">=</span><span class="fr"><span><i>c</i></span><span><span class="fn">sin</span><i>C</i></span></span><span class="rel">=</span>2<i>R</i></span>. Chọn D.</div></div>
+<div class="q-card" id="p1-q7"><div class="q-head"><span class="q-num">Câu 8</span><span class="q-status" id="st-p1-q7"></span></div><div class="q-body-flex"><div class="q-stem">Cho hình bình hành <span class="m mx" data-disp="0" data-latex="ABCD"><i>A</i><i>B</i><i>C</i><i>D</i></span> tâm <span class="m mx" data-disp="0" data-latex="O"><i>O</i></span>. Đẳng thức nào sau đây đúng?</div></div><div class="mc-grid"><div class="mc-opt" id="opt-p1-q7-0" data-qidx="7" data-oidx="0"><span class="opt-letter">A</span><span><span class="m mx" data-disp="0" data-latex="\overrightarrow{AB} + \overrightarrow{AD} = \overrightarrow{BD}"><span class="vec"><i>A</i><i>B</i></span><span class="bin">+</span><span class="vec"><i>A</i><i>D</i></span><span class="rel">=</span><span class="vec"><i>B</i><i>D</i></span></span></span></div><div class="mc-opt" id="opt-p1-q7-1" data-qidx="7" data-oidx="1"><span class="opt-letter">B</span><span><span class="m mx" data-disp="0" data-latex="\overrightarrow{AB} + \overrightarrow{BC} = \overrightarrow{CA}"><span class="vec"><i>A</i><i>B</i></span><span class="bin">+</span><span class="vec"><i>B</i><i>C</i></span><span class="rel">=</span><span class="vec"><i>C</i><i>A</i></span></span></span></div><div class="mc-opt" id="opt-p1-q7-2" data-qidx="7" data-oidx="2"><span class="opt-letter">C</span><span><span class="m mx" data-disp="0" data-latex="\overrightarrow{AB} + \overrightarrow{AD} = \overrightarrow{AC}"><span class="vec"><i>A</i><i>B</i></span><span class="bin">+</span><span class="vec"><i>A</i><i>D</i></span><span class="rel">=</span><span class="vec"><i>A</i><i>C</i></span></span></span></div><div class="mc-opt" id="opt-p1-q7-3" data-qidx="7" data-oidx="3"><span class="opt-letter">D</span><span><span class="m mx" data-disp="0" data-latex="\overrightarrow{OA} + \overrightarrow{OB} = \vec{0}"><span class="vec"><i>O</i><i>A</i></span><span class="bin">+</span><span class="vec"><i>O</i><i>B</i></span><span class="rel">=</span><span class="vec">0</span></span></span></div></div><button type="button" class="btn btn-sol" id="btn-sol-p1-q7" data-sol-for="p1-q7" style="display:none;">📖 Xem lời giải chi tiết</button><div class="sol-box" id="sol-p1-q7"><div class="sol-title">💡 Lời giải chi tiết:</div>Theo quy tắc hình bình hành <span class="m mx" data-disp="0" data-latex="ABCD"><i>A</i><i>B</i><i>C</i><i>D</i></span>, ta có <span class="m mx" data-disp="0" data-latex="\overrightarrow{AB} + \overrightarrow{AD} = \overrightarrow{AC}"><span class="vec"><i>A</i><i>B</i></span><span class="bin">+</span><span class="vec"><i>A</i><i>D</i></span><span class="rel">=</span><span class="vec"><i>A</i><i>C</i></span></span>. Chọn C.</div></div>
+<div class="q-card" id="p1-q8"><div class="q-head"><span class="q-num">Câu 9</span><span class="q-status" id="st-p1-q8"></span></div><div class="q-body-flex"><div class="q-stem">Trong mặt phẳng tọa độ <span class="m mx" data-disp="0" data-latex="Oxy"><i>O</i><i>x</i><i>y</i></span>, cho <span class="m mx" data-disp="0" data-latex="\vec{u} = 4\vec{i} - 3\vec{j}"><span class="vec"><i>u</i></span><span class="rel">=</span>4<span class="vec"><i>i</i></span><span class="bin">−</span>3<span class="vec"><i>j</i></span></span>. Tọa độ và độ dài của vectơ <span class="m mx" data-disp="0" data-latex="\vec{u}"><span class="vec"><i>u</i></span></span> lần lượt là:</div></div><div class="mc-grid"><div class="mc-opt" id="opt-p1-q8-0" data-qidx="8" data-oidx="0"><span class="opt-letter">A</span><span><span class="m mx" data-disp="0" data-latex="(-3; 4)">(−3;4)</span> và <span class="m mx" data-disp="0" data-latex="5">5</span></span></div><div class="mc-opt" id="opt-p1-q8-1" data-qidx="8" data-oidx="1"><span class="opt-letter">B</span><span><span class="m mx" data-disp="0" data-latex="(4; -3)">(4;−3)</span> và <span class="m mx" data-disp="0" data-latex="5">5</span></span></div><div class="mc-opt" id="opt-p1-q8-2" data-qidx="8" data-oidx="2"><span class="opt-letter">C</span><span><span class="m mx" data-disp="0" data-latex="(4; 3)">(4;3)</span> và <span class="m mx" data-disp="0" data-latex="7">7</span></span></div><div class="mc-opt" id="opt-p1-q8-3" data-qidx="8" data-oidx="3"><span class="opt-letter">D</span><span><span class="m mx" data-disp="0" data-latex="(4; -3)">(4;−3)</span> và <span class="m mx" data-disp="0" data-latex="25">25</span></span></div></div><button type="button" class="btn btn-sol" id="btn-sol-p1-q8" data-sol-for="p1-q8" style="display:none;">📖 Xem lời giải chi tiết</button><div class="sol-box" id="sol-p1-q8"><div class="sol-title">💡 Lời giải chi tiết:</div>Ta có <span class="m mx" data-disp="0" data-latex="\vec{u} = (4; -3)"><span class="vec"><i>u</i></span><span class="rel">=</span>(4;−3)</span> và <span class="m mx" data-disp="0" data-latex="|\vec{u}| = \sqrt{4^2 + (-3)^2} = 5">|<span class="vec"><i>u</i></span>|<span class="rel">=</span><span class="sq">√<span class="rad">4<sup>2</sup><span class="bin">+</span>(−3)<sup>2</sup></span></span><span class="rel">=</span>5</span>. Chọn B.</div></div>
+<div class="q-card" id="p1-q9"><div class="q-head"><span class="q-num">Câu 10</span><span class="q-status" id="st-p1-q9"></span></div><div class="q-body-flex"><div class="q-stem">Trong mặt phẳng tọa độ <span class="m mx" data-disp="0" data-latex="Oxy"><i>O</i><i>x</i><i>y</i></span>, cho tam giác <span class="m mx" data-disp="0" data-latex="ABC"><i>A</i><i>B</i><i>C</i></span> có <span class="m mx" data-disp="0" data-latex="A(1; -2)"><i>A</i>(1;−2)</span>, <span class="m mx" data-disp="0" data-latex="B(4; 5)"><i>B</i>(4;5)</span> và <span class="m mx" data-disp="0" data-latex="C(-2; 3)"><i>C</i>(−2;3)</span>. Trọng tâm <span class="m mx" data-disp="0" data-latex="G"><i>G</i></span> của tam giác <span class="m mx" data-disp="0" data-latex="ABC"><i>A</i><i>B</i><i>C</i></span> có tọa độ là:</div></div><div class="mc-grid"><div class="mc-opt" id="opt-p1-q9-0" data-qidx="9" data-oidx="0"><span class="opt-letter">A</span><span><span class="m mx" data-disp="0" data-latex="G(1; 2)"><i>G</i>(1;2)</span></span></div><div class="mc-opt" id="opt-p1-q9-1" data-qidx="9" data-oidx="1"><span class="opt-letter">B</span><span><span class="m mx" data-disp="0" data-latex="G(3; 6)"><i>G</i>(3;6)</span></span></div><div class="mc-opt" id="opt-p1-q9-2" data-qidx="9" data-oidx="2"><span class="opt-letter">C</span><span><span class="m mx" data-disp="0" data-latex="G(1; 3)"><i>G</i>(1;3)</span></span></div><div class="mc-opt" id="opt-p1-q9-3" data-qidx="9" data-oidx="3"><span class="opt-letter">D</span><span><span class="m mx" data-disp="0" data-latex="G(2; 2)"><i>G</i>(2;2)</span></span></div></div><button type="button" class="btn btn-sol" id="btn-sol-p1-q9" data-sol-for="p1-q9" style="display:none;">📖 Xem lời giải chi tiết</button><div class="sol-box" id="sol-p1-q9"><div class="sol-title">💡 Lời giải chi tiết:</div><span class="m mx" data-disp="0" data-latex="x_G = \dfrac{1 + 4 + (-2)}{3} = 1"><i>x</i><sub><i>G</i></sub><span class="rel">=</span><span class="fr"><span>1<span class="bin">+</span>4<span class="bin">+</span>(−2)</span><span>3</span></span><span class="rel">=</span>1</span>, <span class="m mx" data-disp="0" data-latex="y_G = \dfrac{-2 + 5 + 3}{3} = 2"><i>y</i><sub><i>G</i></sub><span class="rel">=</span><span class="fr"><span><span class="bin">−</span>2<span class="bin">+</span>5<span class="bin">+</span>3</span><span>3</span></span><span class="rel">=</span>2</span>. Vậy <span class="m mx" data-disp="0" data-latex="G(1; 2)"><i>G</i>(1;2)</span>. Chọn A.</div></div>
+<div class="q-card" id="p1-q10"><div class="q-head"><span class="q-num">Câu 11</span><span class="q-status" id="st-p1-q10"></span></div><div class="q-body-flex"><div class="q-stem">Cho số gần đúng <span class="m mx" data-disp="0" data-latex="a = 24756"><i>a</i><span class="rel">=</span>24756</span> với độ chính xác <span class="m mx" data-disp="0" data-latex="d = 300"><i>d</i><span class="rel">=</span>300</span>. Số quy tròn của <span class="m mx" data-disp="0" data-latex="a"><i>a</i></span> là:</div></div><div class="mc-grid"><div class="mc-opt" id="opt-p1-q10-0" data-qidx="10" data-oidx="0"><span class="opt-letter">A</span><span><span class="m mx" data-disp="0" data-latex="24700">24700</span></span></div><div class="mc-opt" id="opt-p1-q10-1" data-qidx="10" data-oidx="1"><span class="opt-letter">B</span><span><span class="m mx" data-disp="0" data-latex="24800">24800</span></span></div><div class="mc-opt" id="opt-p1-q10-2" data-qidx="10" data-oidx="2"><span class="opt-letter">C</span><span><span class="m mx" data-disp="0" data-latex="25000">25000</span></span></div><div class="mc-opt" id="opt-p1-q10-3" data-qidx="10" data-oidx="3"><span class="opt-letter">D</span><span><span class="m mx" data-disp="0" data-latex="24000">24000</span></span></div></div><button type="button" class="btn btn-sol" id="btn-sol-p1-q10" data-sol-for="p1-q10" style="display:none;">📖 Xem lời giải chi tiết</button><div class="sol-box" id="sol-p1-q10"><div class="sol-title">💡 Lời giải chi tiết:</div>Chữ số khác <span class="m mx" data-disp="0" data-latex="0">0</span> đầu tiên của <span class="m mx" data-disp="0" data-latex="d = 300"><i>d</i><span class="rel">=</span>300</span> ở hàng trăm nên quy tròn <span class="m mx" data-disp="0" data-latex="a = 24756"><i>a</i><span class="rel">=</span>24756</span> đến hàng nghìn. Chữ số hàng trăm là <span class="m mx" data-disp="0" data-latex="7 \ge 5">7<span class="rel">≥</span>5</span> nên số quy tròn là <span class="m mx" data-disp="0" data-latex="25000">25000</span>. Chọn C.</div></div>
+<div class="q-card" id="p1-q11"><div class="q-head"><span class="q-num">Câu 12</span><span class="q-status" id="st-p1-q11"></span></div><div class="q-body-flex"><div class="q-stem">Cho mẫu số liệu về số sách mượn trong tuần của <span class="m mx" data-disp="0" data-latex="9">9</span> học sinh: <span class="m mx" data-disp="0" data-latex="3; 5; 4; 7; 6; 8; 2; 5; 9">3;5;4;7;6;8;2;5;9</span>. Khoảng biến thiên <span class="m mx" data-disp="0" data-latex="R"><i>R</i></span> và trung vị <span class="m mx" data-disp="0" data-latex="M_e"><i>M</i><sub><i>e</i></sub></span> của mẫu số liệu lần lượt là:</div></div><div class="mc-grid"><div class="mc-opt" id="opt-p1-q11-0" data-qidx="11" data-oidx="0"><span class="opt-letter">A</span><span><span class="m mx" data-disp="0" data-latex="R = 7"><i>R</i><span class="rel">=</span>7</span> và <span class="m mx" data-disp="0" data-latex="M_e = 5"><i>M</i><sub><i>e</i></sub><span class="rel">=</span>5</span></span></div><div class="mc-opt" id="opt-p1-q11-1" data-qidx="11" data-oidx="1"><span class="opt-letter">B</span><span><span class="m mx" data-disp="0" data-latex="R = 6"><i>R</i><span class="rel">=</span>6</span> và <span class="m mx" data-disp="0" data-latex="M_e = 5"><i>M</i><sub><i>e</i></sub><span class="rel">=</span>5</span></span></div><div class="mc-opt" id="opt-p1-q11-2" data-qidx="11" data-oidx="2"><span class="opt-letter">C</span><span><span class="m mx" data-disp="0" data-latex="R = 7"><i>R</i><span class="rel">=</span>7</span> và <span class="m mx" data-disp="0" data-latex="M_e = 6"><i>M</i><sub><i>e</i></sub><span class="rel">=</span>6</span></span></div><div class="mc-opt" id="opt-p1-q11-3" data-qidx="11" data-oidx="3"><span class="opt-letter">D</span><span><span class="m mx" data-disp="0" data-latex="R = 9"><i>R</i><span class="rel">=</span>9</span> và <span class="m mx" data-disp="0" data-latex="M_e = 5"><i>M</i><sub><i>e</i></sub><span class="rel">=</span>5</span></span></div></div><button type="button" class="btn btn-sol" id="btn-sol-p1-q11" data-sol-for="p1-q11" style="display:none;">📖 Xem lời giải chi tiết</button><div class="sol-box" id="sol-p1-q11"><div class="sol-title">💡 Lời giải chi tiết:</div>Sắp xếp mẫu: <span class="m mx" data-disp="0" data-latex="2; 3; 4; 5; 5; 6; 7; 8; 9">2;3;4;5;5;6;7;8;9</span>. Suy ra <span class="m mx" data-disp="0" data-latex="R = 9 - 2 = 7"><i>R</i><span class="rel">=</span>9<span class="bin">−</span>2<span class="rel">=</span>7</span> và số đứng chính giữa thứ <span class="m mx" data-disp="0" data-latex="5">5</span> là <span class="m mx" data-disp="0" data-latex="M_e = 5"><i>M</i><sub><i>e</i></sub><span class="rel">=</span>5</span>. Chọn A.</div></div>
+<div class="section-header"><h2>PHẦN II. Câu trắc nghiệm Đúng / Sai</h2><p>Thí sinh trả lời từ câu 1 đến câu 2. Trong mỗi ý a), b), c), d), chọn Đúng hoặc Sai (1 ý: 0,1đ; 2 ý: 0,25đ; 3 ý: 0,5đ; 4 ý: 1,0đ).</p></div>
+<div class="q-card" id="p2-q0"><div class="q-head"><span class="q-num">Câu 1 (Phần II)</span><span class="q-status" id="st-p2-q0"></span></div><div class="q-body-flex"><div class="q-stem">Cho tam giác <span class="m mx" data-disp="0" data-latex="ABC"><i>A</i><i>B</i><i>C</i></span> có độ dài ba cạnh <span class="m mx" data-disp="0" data-latex="BC = a = 7"><i>B</i><i>C</i><span class="rel">=</span><i>a</i><span class="rel">=</span>7</span>, <span class="m mx" data-disp="0" data-latex="AC = b = 5"><i>A</i><i>C</i><span class="rel">=</span><i>b</i><span class="rel">=</span>5</span>, <span class="m mx" data-disp="0" data-latex="AB = c = 3"><i>A</i><i>B</i><span class="rel">=</span><i>c</i><span class="rel">=</span>3</span>. Xét tính đúng sai của các khẳng định sau:</div></div><div class="tf-list"><div class="tf-row" id="tfrow-p2-q0-0"><div class="tf-prop"><span class="tf-label">a)</span> <span class="m mx" data-disp="0" data-latex="\cos A = \dfrac{b^2 + c^2 - a^2}{2bc}"><span class="fn">cos</span><i>A</i><span class="rel">=</span><span class="fr"><span><i>b</i><sup>2</sup><span class="bin">+</span><i>c</i><sup>2</sup><span class="bin">−</span><i>a</i><sup>2</sup></span><span>2<i>b</i><i>c</i></span></span></span>.<div class="tf-ans-tag" id="tfans-p2-q0-0"></div></div><div class="tf-btns"><button type="button" class="tf-btn" id="tfbtn-p2-q0-0-T" data-qidx="0" data-sidx="0" data-val="T">Đúng</button><button type="button" class="tf-btn" id="tfbtn-p2-q0-0-F" data-qidx="0" data-sidx="0" data-val="F">Sai</button></div></div><div class="tf-row" id="tfrow-p2-q0-1"><div class="tf-prop"><span class="tf-label">b)</span> Nửa chu vi của tam giác <span class="m mx" data-disp="0" data-latex="ABC"><i>A</i><i>B</i><i>C</i></span> là <span class="m mx" data-disp="0" data-latex="p = 15"><i>p</i><span class="rel">=</span>15</span>.<div class="tf-ans-tag" id="tfans-p2-q0-1"></div></div><div class="tf-btns"><button type="button" class="tf-btn" id="tfbtn-p2-q0-1-T" data-qidx="0" data-sidx="1" data-val="T">Đúng</button><button type="button" class="tf-btn" id="tfbtn-p2-q0-1-F" data-qidx="0" data-sidx="1" data-val="F">Sai</button></div></div><div class="tf-row" id="tfrow-p2-q0-2"><div class="tf-prop"><span class="tf-label">c)</span> Số đo góc <span class="m mx" data-disp="0" data-latex="A"><i>A</i></span> bằng <span class="m mx" data-disp="0" data-latex="120^\circ">120°</span>.<div class="tf-ans-tag" id="tfans-p2-q0-2"></div></div><div class="tf-btns"><button type="button" class="tf-btn" id="tfbtn-p2-q0-2-T" data-qidx="0" data-sidx="2" data-val="T">Đúng</button><button type="button" class="tf-btn" id="tfbtn-p2-q0-2-F" data-qidx="0" data-sidx="2" data-val="F">Sai</button></div></div><div class="tf-row" id="tfrow-p2-q0-3"><div class="tf-prop"><span class="tf-label">d)</span> Diện tích tam giác <span class="m mx" data-disp="0" data-latex="ABC"><i>A</i><i>B</i><i>C</i></span> là <span class="m mx" data-disp="0" data-latex="S = \dfrac{15\sqrt{3}}{4}"><i>S</i><span class="rel">=</span><span class="fr"><span>15<span class="sq">√<span class="rad">3</span></span></span><span>4</span></span></span> và bán kính đường tròn ngoại tiếp là <span class="m mx" data-disp="0" data-latex="R = \dfrac{7\sqrt{3}}{3}"><i>R</i><span class="rel">=</span><span class="fr"><span>7<span class="sq">√<span class="rad">3</span></span></span><span>3</span></span></span>.<div class="tf-ans-tag" id="tfans-p2-q0-3"></div></div><div class="tf-btns"><button type="button" class="tf-btn" id="tfbtn-p2-q0-3-T" data-qidx="0" data-sidx="3" data-val="T">Đúng</button><button type="button" class="tf-btn" id="tfbtn-p2-q0-3-F" data-qidx="0" data-sidx="3" data-val="F">Sai</button></div></div></div><button type="button" class="btn btn-sol" id="btn-sol-p2-q0" data-sol-for="p2-q0" style="display:none;">📖 Xem lời giải chi tiết</button><div class="sol-box" id="sol-p2-q0"><div class="sol-title">💡 Lời giải chi tiết:</div><div style="margin-bottom:6px;"><b>Ý a) [Đáp án: Đúng]:</b> Đây là hệ quả định lí côsin trong tam giác.</div><div style="margin-bottom:6px;"><b>Ý b) [Đáp án: Sai]:</b> Nửa chu vi <span class="m mx" data-disp="0" data-latex="p = \dfrac{7 + 5 + 3}{2} = 7{,}5"><i>p</i><span class="rel">=</span><span class="fr"><span>7<span class="bin">+</span>5<span class="bin">+</span>3</span><span>2</span></span><span class="rel">=</span>7,5</span>.</div><div style="margin-bottom:6px;"><b>Ý c) [Đáp án: Đúng]:</b> <span class="m mx" data-disp="0" data-latex="\cos A = \dfrac{25 + 9 - 49}{2 \cdot 5 \cdot 3} = -\dfrac{1}{2} \Rightarrow A = 120^\circ"><span class="fn">cos</span><i>A</i><span class="rel">=</span><span class="fr"><span>25<span class="bin">+</span>9<span class="bin">−</span>49</span><span>2·5·3</span></span><span class="rel">=</span>−<span class="fr"><span>1</span><span>2</span></span><span class="rel">⇒</span><i>A</i><span class="rel">=</span>120°</span>.</div><div style="margin-bottom:6px;"><b>Ý d) [Đáp án: Đúng]:</b> <span class="m mx" data-disp="0" data-latex="S = \dfrac{1}{2}bc\sin A = \dfrac{1}{2} \cdot 5 \cdot 3 \cdot \dfrac{\sqrt{3}}{2} = \dfrac{15\sqrt{3}}{4}"><i>S</i><span class="rel">=</span><span class="fr"><span>1</span><span>2</span></span><i>b</i><i>c</i><span class="fn">sin</span><i>A</i><span class="rel">=</span><span class="fr"><span>1</span><span>2</span></span>·5·3·<span class="fr"><span><span class="sq">√<span class="rad">3</span></span></span><span>2</span></span><span class="rel">=</span><span class="fr"><span>15<span class="sq">√<span class="rad">3</span></span></span><span>4</span></span></span> và <span class="m mx" data-disp="0" data-latex="R = \dfrac{a}{2\sin A} = \dfrac{7}{2 \cdot \frac{\sqrt{3}}{2}} = \dfrac{7\sqrt{3}}{3}"><i>R</i><span class="rel">=</span><span class="fr"><span><i>a</i></span><span>2<span class="fn">sin</span><i>A</i></span></span><span class="rel">=</span><span class="fr"><span>7</span><span>2·<span class="fr"><span><span class="sq">√<span class="rad">3</span></span></span><span>2</span></span></span></span><span class="rel">=</span><span class="fr"><span>7<span class="sq">√<span class="rad">3</span></span></span><span>3</span></span></span>.</div></div></div>
+<div class="q-card" id="p2-q1"><div class="q-head"><span class="q-num">Câu 2 (Phần II)</span><span class="q-status" id="st-p2-q1"></span></div><div class="q-body-flex"><div class="q-stem">Điểm kiểm tra môn Toán của <span class="m mx" data-disp="0" data-latex="10">10</span> học sinh tổ 1 được ghi lại như sau: <span class="m mx" data-disp="0" data-latex="5; 6; 6; 7; 7; 8; 8; 8; 9; 10">5;6;6;7;7;8;8;8;9;10</span>. Xét tính đúng sai của các khẳng định sau:</div></div><div class="tf-list"><div class="tf-row" id="tfrow-p2-q1-0"><div class="tf-prop"><span class="tf-label">a)</span> Cỡ mẫu là <span class="m mx" data-disp="0" data-latex="n = 10"><i>n</i><span class="rel">=</span>10</span> và mốt của mẫu số liệu là <span class="m mx" data-disp="0" data-latex="M_o = 8"><i>M</i><sub><i>o</i></sub><span class="rel">=</span>8</span>.<div class="tf-ans-tag" id="tfans-p2-q1-0"></div></div><div class="tf-btns"><button type="button" class="tf-btn" id="tfbtn-p2-q1-0-T" data-qidx="1" data-sidx="0" data-val="T">Đúng</button><button type="button" class="tf-btn" id="tfbtn-p2-q1-0-F" data-qidx="1" data-sidx="0" data-val="F">Sai</button></div></div><div class="tf-row" id="tfrow-p2-q1-1"><div class="tf-prop"><span class="tf-label">b)</span> Số trung bình cộng của mẫu số liệu là <span class="m mx" data-disp="0" data-latex="\bar{x} = 7{,}4"><span class="ovl"><i>x</i></span><span class="rel">=</span>7,4</span>.<div class="tf-ans-tag" id="tfans-p2-q1-1"></div></div><div class="tf-btns"><button type="button" class="tf-btn" id="tfbtn-p2-q1-1-T" data-qidx="1" data-sidx="1" data-val="T">Đúng</button><button type="button" class="tf-btn" id="tfbtn-p2-q1-1-F" data-qidx="1" data-sidx="1" data-val="F">Sai</button></div></div><div class="tf-row" id="tfrow-p2-q1-2"><div class="tf-prop"><span class="tf-label">c)</span> Trung vị của mẫu số liệu là <span class="m mx" data-disp="0" data-latex="M_e = 7"><i>M</i><sub><i>e</i></sub><span class="rel">=</span>7</span>.<div class="tf-ans-tag" id="tfans-p2-q1-2"></div></div><div class="tf-btns"><button type="button" class="tf-btn" id="tfbtn-p2-q1-2-T" data-qidx="1" data-sidx="2" data-val="T">Đúng</button><button type="button" class="tf-btn" id="tfbtn-p2-q1-2-F" data-qidx="1" data-sidx="2" data-val="F">Sai</button></div></div><div class="tf-row" id="tfrow-p2-q1-3"><div class="tf-prop"><span class="tf-label">d)</span> Khoảng tứ phân vị <span class="m mx" data-disp="0" data-latex="\Delta_Q = 2">Δ<sub><i>Q</i></sub><span class="rel">=</span>2</span> và phương sai <span class="m mx" data-disp="0" data-latex="s^2 = 2{,}04"><i>s</i><sup>2</sup><span class="rel">=</span>2,04</span>.<div class="tf-ans-tag" id="tfans-p2-q1-3"></div></div><div class="tf-btns"><button type="button" class="tf-btn" id="tfbtn-p2-q1-3-T" data-qidx="1" data-sidx="3" data-val="T">Đúng</button><button type="button" class="tf-btn" id="tfbtn-p2-q1-3-F" data-qidx="1" data-sidx="3" data-val="F">Sai</button></div></div></div><button type="button" class="btn btn-sol" id="btn-sol-p2-q1" data-sol-for="p2-q1" style="display:none;">📖 Xem lời giải chi tiết</button><div class="sol-box" id="sol-p2-q1"><div class="sol-title">💡 Lời giải chi tiết:</div><div style="margin-bottom:6px;"><b>Ý a) [Đáp án: Đúng]:</b> Mẫu có <span class="m mx" data-disp="0" data-latex="10">10</span> số liệu, giá trị <span class="m mx" data-disp="0" data-latex="8">8</span> xuất hiện nhiều nhất (<span class="m mx" data-disp="0" data-latex="3">3</span> lần) nên <span class="m mx" data-disp="0" data-latex="M_o = 8"><i>M</i><sub><i>o</i></sub><span class="rel">=</span>8</span>.</div><div style="margin-bottom:6px;"><b>Ý b) [Đáp án: Đúng]:</b> <span class="m mx" data-disp="0" data-latex="\bar{x} = \dfrac{5 + 6 + 6 + 7 + 7 + 8 + 8 + 8 + 9 + 10}{10} = \dfrac{74}{10} = 7{,}4"><span class="ovl"><i>x</i></span><span class="rel">=</span><span class="fr"><span>5<span class="bin">+</span>6<span class="bin">+</span>6<span class="bin">+</span>7<span class="bin">+</span>7<span class="bin">+</span>8<span class="bin">+</span>8<span class="bin">+</span>8<span class="bin">+</span>9<span class="bin">+</span>10</span><span>10</span></span><span class="rel">=</span><span class="fr"><span>74</span><span>10</span></span><span class="rel">=</span>7,4</span>.</div><div style="margin-bottom:6px;"><b>Ý c) [Đáp án: Sai]:</b> Trung vị là trung bình cộng hai số đứng giữa thứ <span class="m mx" data-disp="0" data-latex="5">5</span> và thứ <span class="m mx" data-disp="0" data-latex="6">6</span>: <span class="m mx" data-disp="0" data-latex="M_e = \dfrac{7 + 8}{2} = 7{,}5"><i>M</i><sub><i>e</i></sub><span class="rel">=</span><span class="fr"><span>7<span class="bin">+</span>8</span><span>2</span></span><span class="rel">=</span>7,5</span>.</div><div style="margin-bottom:6px;"><b>Ý d) [Đáp án: Đúng]:</b> Nửa dưới <span class="m mx" data-disp="0" data-latex="5; 6; 6; 7; 7 \Rightarrow Q_1 = 6">5;6;6;7;7<span class="rel">⇒</span><i>Q</i><sub>1</sub><span class="rel">=</span>6</span>, nửa trên <span class="m mx" data-disp="0" data-latex="8; 8; 8; 9; 10 \Rightarrow Q_3 = 8 \Rightarrow \Delta_Q = 2">8;8;8;9;10<span class="rel">⇒</span><i>Q</i><sub>3</sub><span class="rel">=</span>8<span class="rel">⇒</span>Δ<sub><i>Q</i></sub><span class="rel">=</span>2</span>; phương sai <span class="m mx" data-disp="0" data-latex="s^2 = \dfrac{20{,}4}{10} = 2{,}04"><i>s</i><sup>2</sup><span class="rel">=</span><span class="fr"><span>20,4</span><span>10</span></span><span class="rel">=</span>2,04</span>.</div></div></div>
+<div class="section-header"><h2>PHẦN III. Câu trắc nghiệm Trả lời ngắn</h2><p>Thí sinh trả lời từ câu 1 đến câu 4. Điền kết quả vào ô trống (0,5 điểm/câu).</p></div>
+<div class="q-card" id="p3-q0"><div class="q-head"><span class="q-num">Câu 1 (Phần III)</span><span class="q-status" id="st-p3-q0"></span></div><div class="q-body-flex"><div class="q-stem">Cho hai tập hợp <span class="m mx" data-disp="0" data-latex="A = [-3; 4)"><i>A</i><span class="rel">=</span>[−3;4)</span> và <span class="m mx" data-disp="0" data-latex="B = (1; 7]"><i>B</i><span class="rel">=</span>(1;7]</span>. Tập hợp <span class="m mx" data-disp="0" data-latex="A \setminus B"><i>A</i>∖<i>B</i></span> có bao nhiêu phần tử là số nguyên?</div></div><div class="sa-box"><div class="sa-input-row"><label for="sa-p3-q0" style="font-weight:700;">Đáp số:</label><input type="text" inputmode="decimal" class="sa-input" id="sa-p3-q0" data-qidx="0" placeholder="Nhập số..."><span class="sa-feedback" id="safb-p3-q0"></span></div><div class="sa-chips" id="sachips-p3-q0"><span style="font-size:0.8rem;color:var(--muted);">Gõ nhanh:</span><button type="button" class="sa-chip" data-target="sa-p3-q0" data-char="-">−</button><button type="button" class="sa-chip" data-target="sa-p3-q0" data-char=",">,</button><button type="button" class="sa-chip" data-target="sa-p3-q0" data-char="/">/</button><button type="button" class="sa-chip" data-target="sa-p3-q0" data-char="CLEAR">Xóa</button></div></div><button type="button" class="btn btn-sol" id="btn-sol-p3-q0" data-sol-for="p3-q0" style="display:none;">📖 Xem lời giải chi tiết</button><div class="sol-box" id="sol-p3-q0"><div class="sol-title">💡 Lời giải chi tiết:</div>Ta có <span class="m mx" data-disp="0" data-latex="A \setminus B = [-3; 1]"><i>A</i>∖<i>B</i><span class="rel">=</span>[−3;1]</span>. Các phần tử nguyên thuộc <span class="m mx" data-disp="0" data-latex="A \setminus B"><i>A</i>∖<i>B</i></span> là <span class="m mx" data-disp="0" data-latex="-3; -2; -1; 0; 1">−3;−2;−1;0;1</span>, gồm <span class="m mx" data-disp="0" data-latex="5">5</span> phần tử.</div></div>
+<div class="q-card" id="p3-q1"><div class="q-head"><span class="q-num">Câu 2 (Phần III)</span><span class="q-status" id="st-p3-q1"></span></div><div class="q-body-flex"><div class="q-stem">Lớp 10A có <span class="m mx" data-disp="0" data-latex="45">45</span> học sinh, trong đó có <span class="m mx" data-disp="0" data-latex="22">22</span> em thích môn Toán, <span class="m mx" data-disp="0" data-latex="19">19</span> em thích môn Vật lí, <span class="m mx" data-disp="0" data-latex="17">17</span> em thích môn Hóa học. Biết có <span class="m mx" data-disp="0" data-latex="8">8</span> em thích cả Toán và Vật lí, <span class="m mx" data-disp="0" data-latex="7">7</span> em thích cả Vật lí và Hóa học, <span class="m mx" data-disp="0" data-latex="6">6</span> em thích cả Toán và Hóa học, và <span class="m mx" data-disp="0" data-latex="5">5</span> em không thích môn nào trong ba môn trên. Hỏi có bao nhiêu học sinh thích cả ba môn Toán, Vật lí và Hóa học?</div></div><div class="sa-box"><div class="sa-input-row"><label for="sa-p3-q1" style="font-weight:700;">Đáp số:</label><input type="text" inputmode="decimal" class="sa-input" id="sa-p3-q1" data-qidx="1" placeholder="Nhập số..."><span class="sa-feedback" id="safb-p3-q1"></span></div><div class="sa-chips" id="sachips-p3-q1"><span style="font-size:0.8rem;color:var(--muted);">Gõ nhanh:</span><button type="button" class="sa-chip" data-target="sa-p3-q1" data-char="-">−</button><button type="button" class="sa-chip" data-target="sa-p3-q1" data-char=",">,</button><button type="button" class="sa-chip" data-target="sa-p3-q1" data-char="/">/</button><button type="button" class="sa-chip" data-target="sa-p3-q1" data-char="CLEAR">Xóa</button></div></div><button type="button" class="btn btn-sol" id="btn-sol-p3-q1" data-sol-for="p3-q1" style="display:none;">📖 Xem lời giải chi tiết</button><div class="sol-box" id="sol-p3-q1"><div class="sol-title">💡 Lời giải chi tiết:</div>Số học sinh thích ít nhất một trong ba môn là <span class="m mx" data-disp="0" data-latex="45 - 5 = 40">45<span class="bin">−</span>5<span class="rel">=</span>40</span> (em). Gọi <span class="m mx" data-disp="0" data-latex="x"><i>x</i></span> là số học sinh thích cả ba môn. Theo công thức Ven 3 tập hợp: <span class="m mx" data-disp="0" data-latex="40 = 22 + 19 + 17 - 8 - 7 - 6 + x \Rightarrow x = 3">40<span class="rel">=</span>22<span class="bin">+</span>19<span class="bin">+</span>17<span class="bin">−</span>8<span class="bin">−</span>7<span class="bin">−</span>6<span class="bin">+</span><i>x</i><span class="rel">⇒</span><i>x</i><span class="rel">=</span>3</span>.</div></div>
+<div class="q-card" id="p3-q2"><div class="q-head"><span class="q-num">Câu 3 (Phần III)</span><span class="q-status" id="st-p3-q2"></span></div><div class="q-body-flex"><div class="q-stem">Hai chiếc tàu thủy cùng xuất phát từ vị trí <span class="m mx" data-disp="0" data-latex="A"><i>A</i></span>, đi thẳng theo hai hướng tạo với nhau một góc <span class="m mx" data-disp="0" data-latex="60^\circ">60°</span> (như hình vẽ). Tàu thứ nhất đi được quãng đường <span class="m mx" data-disp="0" data-latex="AB = 15\text{ km}"><i>A</i><i>B</i><span class="rel">=</span>15<span class="rm"> km</span></span>, tàu thứ hai đi được quãng đường <span class="m mx" data-disp="0" data-latex="AC = 40\text{ km}"><i>A</i><i>C</i><span class="rel">=</span>40<span class="rm"> km</span></span>. Khi đó hai tàu cách nhau bao nhiêu kilômét?</div><div class="q-fig"><div style="text-align:center; margin:8px 0;"><svg class="fig" viewBox="0 0 360 190" width="320" height="169" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hai tàu thủy xuất phát từ A">
+  <defs>
+    <marker id="arrBlue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#1d4ed8"/>
+    </marker>
+  </defs>
+  <path d="M 90 145 A 30 30 0 0 0 75 119" fill="none" stroke="#475569" stroke-width="1.4"/>
+  <line x1="60" y1="145" x2="110" y2="58" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arrBlue)"/>
+  <line x1="60" y1="145" x2="304" y2="145" stroke="#1d4ed8" stroke-width="2.2" marker-end="url(#arrBlue)"/>
+  <line x1="112" y1="54" x2="310" y2="145" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 4"/>
+  <circle cx="60" cy="145" r="4" fill="#0f172a"/>
+  <circle cx="112" cy="54" r="4" fill="#1d4ed8"/>
+  <circle cx="310" cy="145" r="4" fill="#1d4ed8"/>
+  <text x="44" y="156" font-family="Times New Roman, serif" font-style="italic" font-weight="bold" font-size="14" fill="#0f172a">A</text>
+  <text x="108" y="42" font-family="Times New Roman, serif" font-style="italic" font-weight="bold" font-size="14" fill="#0f172a">B</text>
+  <text x="320" y="152" font-family="Times New Roman, serif" font-style="italic" font-weight="bold" font-size="14" fill="#0f172a">C</text>
+  <text x="64" y="102" transform="rotate(-60 76 102)" font-family="Times New Roman, serif" font-size="13" fill="#0f172a">15 km</text>
+  <text x="172" y="164" font-family="Times New Roman, serif" font-size="13" fill="#0f172a">40 km</text>
+  <text x="95" y="136" font-family="Times New Roman, serif" font-size="13" fill="#0f172a">60°</text>
+  <text x="206" y="86" font-family="Times New Roman, serif" font-style="italic" font-size="13" fill="#dc2626">BC = ?</text>
+</svg></div></div></div><div class="sa-box"><div class="sa-input-row"><label for="sa-p3-q2" style="font-weight:700;">Đáp số:</label><input type="text" inputmode="decimal" class="sa-input" id="sa-p3-q2" data-qidx="2" placeholder="Nhập số..."><span class="sa-feedback" id="safb-p3-q2"></span></div><div class="sa-chips" id="sachips-p3-q2"><span style="font-size:0.8rem;color:var(--muted);">Gõ nhanh:</span><button type="button" class="sa-chip" data-target="sa-p3-q2" data-char="-">−</button><button type="button" class="sa-chip" data-target="sa-p3-q2" data-char=",">,</button><button type="button" class="sa-chip" data-target="sa-p3-q2" data-char="/">/</button><button type="button" class="sa-chip" data-target="sa-p3-q2" data-char="CLEAR">Xóa</button></div></div><button type="button" class="btn btn-sol" id="btn-sol-p3-q2" data-sol-for="p3-q2" style="display:none;">📖 Xem lời giải chi tiết</button><div class="sol-box" id="sol-p3-q2"><div class="sol-title">💡 Lời giải chi tiết:</div>Áp dụng định lí côsin trong tam giác <span class="m mx" data-disp="0" data-latex="ABC"><i>A</i><i>B</i><i>C</i></span>: <span class="m mx" data-disp="0" data-latex="BC = \sqrt{15^2 + 40^2 - 2 \cdot 15 \cdot 40 \cdot \cos 60^\circ} = \sqrt{225 + 1600 - 600} = \sqrt{1225} = 35\text{ (km)}"><i>B</i><i>C</i><span class="rel">=</span><span class="sq">√<span class="rad">15<sup>2</sup><span class="bin">+</span>40<sup>2</sup><span class="bin">−</span>2·15·40·<span class="fn">cos</span>60°</span></span><span class="rel">=</span><span class="sq">√<span class="rad">225<span class="bin">+</span>1600<span class="bin">−</span>600</span></span><span class="rel">=</span><span class="sq">√<span class="rad">1225</span></span><span class="rel">=</span>35<span class="rm"> (km)</span></span>.</div></div>
+<div class="q-card" id="p3-q3"><div class="q-head"><span class="q-num">Câu 4 (Phần III)</span><span class="q-status" id="st-p3-q3"></span></div><div class="q-body-flex"><div class="q-stem">Trong mặt phẳng tọa độ <span class="m mx" data-disp="0" data-latex="Oxy"><i>O</i><i>x</i><i>y</i></span>, cho ba điểm <span class="m mx" data-disp="0" data-latex="A(1; 2)"><i>A</i>(1;2)</span>, <span class="m mx" data-disp="0" data-latex="B(4; 6)"><i>B</i>(4;6)</span> và <span class="m mx" data-disp="0" data-latex="C(2; -1)"><i>C</i>(2;−1)</span>. Biết điểm <span class="m mx" data-disp="0" data-latex="D(a; b)"><i>D</i>(<i>a</i>;<i>b</i>)</span> thỏa mãn tứ giác <span class="m mx" data-disp="0" data-latex="ABCD"><i>A</i><i>B</i><i>C</i><i>D</i></span> là hình bình hành. Tính giá trị biểu thức <span class="m mx" data-disp="0" data-latex="T = 2a - b"><i>T</i><span class="rel">=</span>2<i>a</i><span class="bin">−</span><i>b</i></span>.</div></div><div class="sa-box"><div class="sa-input-row"><label for="sa-p3-q3" style="font-weight:700;">Đáp số:</label><input type="text" inputmode="decimal" class="sa-input" id="sa-p3-q3" data-qidx="3" placeholder="Nhập số..."><span class="sa-feedback" id="safb-p3-q3"></span></div><div class="sa-chips" id="sachips-p3-q3"><span style="font-size:0.8rem;color:var(--muted);">Gõ nhanh:</span><button type="button" class="sa-chip" data-target="sa-p3-q3" data-char="-">−</button><button type="button" class="sa-chip" data-target="sa-p3-q3" data-char=",">,</button><button type="button" class="sa-chip" data-target="sa-p3-q3" data-char="/">/</button><button type="button" class="sa-chip" data-target="sa-p3-q3" data-char="CLEAR">Xóa</button></div></div><button type="button" class="btn btn-sol" id="btn-sol-p3-q3" data-sol-for="p3-q3" style="display:none;">📖 Xem lời giải chi tiết</button><div class="sol-box" id="sol-p3-q3"><div class="sol-title">💡 Lời giải chi tiết:</div>Để <span class="m mx" data-disp="0" data-latex="ABCD"><i>A</i><i>B</i><i>C</i><i>D</i></span> là hình bình hành thì <span class="m mx" data-disp="0" data-latex="\overrightarrow{AB} = \overrightarrow{DC} \Leftrightarrow (3; 4) = (2 - a; -1 - b) \Leftrightarrow a = -1, b = -5"><span class="vec"><i>A</i><i>B</i></span><span class="rel">=</span><span class="vec"><i>D</i><i>C</i></span><span class="rel">⇔</span>(3;4)<span class="rel">=</span>(2<span class="bin">−</span><i>a</i>;−1<span class="bin">−</span><i>b</i>)<span class="rel">⇔</span><i>a</i><span class="rel">=</span>−1,<i>b</i><span class="rel">=</span>−5</span>. Vậy <span class="m mx" data-disp="0" data-latex="T = 2(-1) - (-5) = 3"><i>T</i><span class="rel">=</span>2(−1)<span class="bin">−</span>(−5)<span class="rel">=</span>3</span>.</div></div>
+<div class="section-header"><h2>PHẦN IV. Tự luận</h2><p>Thí sinh trình bày lời giải vào vở/giấy kiểm tra và đối chiếu đáp án sau khi nộp bài.</p></div>
+<div class="q-card" id="p4-q0"><div class="q-head"><span class="q-num">Câu 1 (Phần IV)</span></div><div class="q-body-flex"><div class="q-stem"><b>Bài toán tối ưu thực tế (1,0 điểm):</b> Một cơ sở làm bánh dự định sản xuất hai loại bánh <span class="m mx" data-disp="0" data-latex="X"><i>X</i></span> và <span class="m mx" data-disp="0" data-latex="Y"><i>Y</i></span>. Để làm <span class="m mx" data-disp="0" data-latex="1\text{ kg}">1<span class="rm"> kg</span></span> bánh loại <span class="m mx" data-disp="0" data-latex="X"><i>X</i></span> cần <span class="m mx" data-disp="0" data-latex="2\text{ kg}">2<span class="rm"> kg</span></span> bột mì và <span class="m mx" data-disp="0" data-latex="1\text{ kg}">1<span class="rm"> kg</span></span> đường; để làm <span class="m mx" data-disp="0" data-latex="1\text{ kg}">1<span class="rm"> kg</span></span> bánh loại <span class="m mx" data-disp="0" data-latex="Y"><i>Y</i></span> cần <span class="m mx" data-disp="0" data-latex="1\text{ kg}">1<span class="rm"> kg</span></span> bột mì và <span class="m mx" data-disp="0" data-latex="2\text{ kg}">2<span class="rm"> kg</span></span> đường. Biết cơ sở chỉ có tối đa <span class="m mx" data-disp="0" data-latex="8\text{ kg}">8<span class="rm"> kg</span></span> bột mì và <span class="m mx" data-disp="0" data-latex="10\text{ kg}">10<span class="rm"> kg</span></span> đường. Tiền lãi thu được khi bán <span class="m mx" data-disp="0" data-latex="1\text{ kg}">1<span class="rm"> kg</span></span> bánh loại <span class="m mx" data-disp="0" data-latex="X"><i>X</i></span> là <span class="m mx" data-disp="0" data-latex="40">40</span> nghìn đồng và <span class="m mx" data-disp="0" data-latex="1\text{ kg}">1<span class="rm"> kg</span></span> bánh loại <span class="m mx" data-disp="0" data-latex="Y"><i>Y</i></span> là <span class="m mx" data-disp="0" data-latex="50">50</span> nghìn đồng.<br>Hãy thiết lập hệ bất phương trình bậc nhất hai ẩn mô tả điều kiện sản xuất và tìm số kilôgam bánh mỗi loại cần sản xuất để cơ sở thu được tiền lãi lớn nhất.</div></div><div class="essay-note">✍️ Trình bày lời giải chi tiết ra giấy, sau khi nộp bài sẽ mở được đáp án đối chiếu.</div><button type="button" class="btn btn-sol" id="btn-sol-p4-q0" data-sol-for="p4-q0" style="display:none;">📖 Xem đáp án tham khảo</button><div class="sol-box" id="sol-p4-q0"><div class="sol-title">💡 Lời giải chi tiết:</div>Gọi <span class="m mx" data-disp="0" data-latex="x, y"><i>x</i>,<i>y</i></span> lần lượt là số kilôgam bánh loại <span class="m mx" data-disp="0" data-latex="X"><i>X</i></span> và loại <span class="m mx" data-disp="0" data-latex="Y"><i>Y</i></span> cần sản xuất (<span class="m mx" data-disp="0" data-latex="x \ge 0, y \ge 0"><i>x</i><span class="rel">≥</span>0,<i>y</i><span class="rel">≥</span>0</span>).<br>Hệ bất phương trình điều kiện: <span class="m mx" data-disp="0" data-latex="\begin{cases} x \ge 0 \\ y \ge 0 \\ 2x + y \le 8 \\ x + 2y \le 10 \end{cases}"><span class="cases"><span class="brace">{</span><span class="rows"><span><i>x</i><span class="rel">≥</span>0</span><span><i>y</i><span class="rel">≥</span>0</span><span>2<i>x</i><span class="bin">+</span><i>y</i><span class="rel">≤</span>8</span><span><i>x</i><span class="bin">+</span>2<i>y</i><span class="rel">≤</span>10</span></span></span></span> và hàm tiền lãi <span class="m mx" data-disp="0" data-latex="F(x; y) = 40x + 50y"><i>F</i>(<i>x</i>;<i>y</i>)<span class="rel">=</span>40<i>x</i><span class="bin">+</span>50<i>y</i></span> (nghìn đồng).<br>Miền nghiệm là tứ giác <span class="m mx" data-disp="0" data-latex="OABC"><i>O</i><i>A</i><i>B</i><i>C</i></span> với các đỉnh <span class="m mx" data-disp="0" data-latex="O(0; 0)"><i>O</i>(0;0)</span>, <span class="m mx" data-disp="0" data-latex="A(4; 0)"><i>A</i>(4;0)</span>, <span class="m mx" data-disp="0" data-latex="B(2; 4)"><i>B</i>(2;4)</span> (giao điểm của <span class="m mx" data-disp="0" data-latex="2x+y=8">2<i>x</i><span class="bin">+</span><i>y</i><span class="rel">=</span>8</span> và <span class="m mx" data-disp="0" data-latex="x+2y=10"><i>x</i><span class="bin">+</span>2<i>y</i><span class="rel">=</span>10</span>), <span class="m mx" data-disp="0" data-latex="C(0; 5)"><i>C</i>(0;5)</span>.<br>Tính giá trị tại các đỉnh: <span class="m mx" data-disp="0" data-latex="F(0;0) = 0"><i>F</i>(0;0)<span class="rel">=</span>0</span>; <span class="m mx" data-disp="0" data-latex="F(4;0) = 160"><i>F</i>(4;0)<span class="rel">=</span>160</span>; <span class="m mx" data-disp="0" data-latex="F(2;4) = 280"><i>F</i>(2;4)<span class="rel">=</span>280</span>; <span class="m mx" data-disp="0" data-latex="F(0;5) = 250"><i>F</i>(0;5)<span class="rel">=</span>250</span>.<br>Vậy cần sản xuất <span class="m mx" data-disp="0" data-latex="2\text{ kg}">2<span class="rm"> kg</span></span> bánh loại <span class="m mx" data-disp="0" data-latex="X"><i>X</i></span> và <span class="m mx" data-disp="0" data-latex="4\text{ kg}">4<span class="rm"> kg</span></span> bánh loại <span class="m mx" data-disp="0" data-latex="Y"><i>Y</i></span> để đạt tiền lãi lớn nhất là <span class="m mx" data-disp="0" data-latex="280">280</span> nghìn đồng.</div></div>
+<div class="q-card" id="p4-q1"><div class="q-head"><span class="q-num">Câu 2 (Phần IV)</span></div><div class="q-body-flex"><div class="q-stem"><b>Vectơ và Các phép toán (0,5 điểm):</b> Cho bốn điểm <span class="m mx" data-disp="0" data-latex="A, B, C, D"><i>A</i>,<i>B</i>,<i>C</i>,<i>D</i></span> bất kì và gọi <span class="m mx" data-disp="0" data-latex="M, N"><i>M</i>,<i>N</i></span> lần lượt là trung điểm của hai đoạn thẳng <span class="m mx" data-disp="0" data-latex="AB"><i>A</i><i>B</i></span> và <span class="m mx" data-disp="0" data-latex="CD"><i>C</i><i>D</i></span>. Chứng minh rằng <span class="m mx" data-disp="0" data-latex="\overrightarrow{AB} + \overrightarrow{CD} = \overrightarrow{AD} + \overrightarrow{CB}"><span class="vec"><i>A</i><i>B</i></span><span class="bin">+</span><span class="vec"><i>C</i><i>D</i></span><span class="rel">=</span><span class="vec"><i>A</i><i>D</i></span><span class="bin">+</span><span class="vec"><i>C</i><i>B</i></span></span> và <span class="m mx" data-disp="0" data-latex="2\overrightarrow{MN} = \overrightarrow{AC} + \overrightarrow{BD}">2<span class="vec"><i>M</i><i>N</i></span><span class="rel">=</span><span class="vec"><i>A</i><i>C</i></span><span class="bin">+</span><span class="vec"><i>B</i><i>D</i></span></span>.</div></div><div class="essay-note">✍️ Trình bày lời giải chi tiết ra giấy, sau khi nộp bài sẽ mở được đáp án đối chiếu.</div><button type="button" class="btn btn-sol" id="btn-sol-p4-q1" data-sol-for="p4-q1" style="display:none;">📖 Xem đáp án tham khảo</button><div class="sol-box" id="sol-p4-q1"><div class="sol-title">💡 Lời giải chi tiết:</div>Theo quy tắc ba điểm: <span class="m mx" data-disp="0" data-latex="\overrightarrow{AB} + \overrightarrow{CD} = (\overrightarrow{AD} + \overrightarrow{DB}) + (\overrightarrow{CB} + \overrightarrow{BD}) = \overrightarrow{AD} + \overrightarrow{CB} + (\overrightarrow{DB} + \overrightarrow{BD}) = \overrightarrow{AD} + \overrightarrow{CB}"><span class="vec"><i>A</i><i>B</i></span><span class="bin">+</span><span class="vec"><i>C</i><i>D</i></span><span class="rel">=</span>(<span class="vec"><i>A</i><i>D</i></span><span class="bin">+</span><span class="vec"><i>D</i><i>B</i></span>)<span class="bin">+</span>(<span class="vec"><i>C</i><i>B</i></span><span class="bin">+</span><span class="vec"><i>B</i><i>D</i></span>)<span class="rel">=</span><span class="vec"><i>A</i><i>D</i></span><span class="bin">+</span><span class="vec"><i>C</i><i>B</i></span><span class="bin">+</span>(<span class="vec"><i>D</i><i>B</i></span><span class="bin">+</span><span class="vec"><i>B</i><i>D</i></span>)<span class="rel">=</span><span class="vec"><i>A</i><i>D</i></span><span class="bin">+</span><span class="vec"><i>C</i><i>B</i></span></span>.<br>Vì <span class="m mx" data-disp="0" data-latex="M, N"><i>M</i>,<i>N</i></span> lần lượt là trung điểm <span class="m mx" data-disp="0" data-latex="AB, CD"><i>A</i><i>B</i>,<i>C</i><i>D</i></span> nên <span class="m mx" data-disp="0" data-latex="\overrightarrow{MA} + \overrightarrow{MB} = \vec{0}"><span class="vec"><i>M</i><i>A</i></span><span class="bin">+</span><span class="vec"><i>M</i><i>B</i></span><span class="rel">=</span><span class="vec">0</span></span> và <span class="m mx" data-disp="0" data-latex="\overrightarrow{CN} + \overrightarrow{DN} = \vec{0}"><span class="vec"><i>C</i><i>N</i></span><span class="bin">+</span><span class="vec"><i>D</i><i>N</i></span><span class="rel">=</span><span class="vec">0</span></span>. Ta có <span class="m mx" data-disp="0" data-latex="\overrightarrow{MN} = \overrightarrow{MA} + \overrightarrow{AC} + \overrightarrow{CN}"><span class="vec"><i>M</i><i>N</i></span><span class="rel">=</span><span class="vec"><i>M</i><i>A</i></span><span class="bin">+</span><span class="vec"><i>A</i><i>C</i></span><span class="bin">+</span><span class="vec"><i>C</i><i>N</i></span></span> và <span class="m mx" data-disp="0" data-latex="\overrightarrow{MN} = \overrightarrow{MB} + \overrightarrow{BD} + \overrightarrow{DN}"><span class="vec"><i>M</i><i>N</i></span><span class="rel">=</span><span class="vec"><i>M</i><i>B</i></span><span class="bin">+</span><span class="vec"><i>B</i><i>D</i></span><span class="bin">+</span><span class="vec"><i>D</i><i>N</i></span></span>. Cộng hai đẳng thức theo vế ta được <span class="m mx" data-disp="0" data-latex="2\overrightarrow{MN} = \overrightarrow{AC} + \overrightarrow{BD}">2<span class="vec"><i>M</i><i>N</i></span><span class="rel">=</span><span class="vec"><i>A</i><i>C</i></span><span class="bin">+</span><span class="vec"><i>B</i><i>D</i></span></span>.</div></div>
+        </div>
+        <footer class="exam-author-footer">ÔN TẬP CUỐI HỌC KÌ I – NĂM HỌC 2026 – 2027</footer>
+      </main>
+
+      <aside class="sidebar">
+        <div style="font-weight:700; font-size:0.98rem; margin-bottom:4px;">Danh sách câu hỏi</div>
+        <div style="font-size:0.82rem; color:var(--muted);">Bấm vào số câu để di chuyển nhanh</div>
+        <div id="navRoot">
+          <div class="nav-group-title">Phần I (12 câu)</div><div class="nav-grid">
+<div class="nav-dot" data-nav-for="p1-q0">I.1</div>
+<div class="nav-dot" data-nav-for="p1-q1">I.2</div>
+<div class="nav-dot" data-nav-for="p1-q2">I.3</div>
+<div class="nav-dot" data-nav-for="p1-q3">I.4</div>
+<div class="nav-dot" data-nav-for="p1-q4">I.5</div>
+<div class="nav-dot" data-nav-for="p1-q5">I.6</div>
+<div class="nav-dot" data-nav-for="p1-q6">I.7</div>
+<div class="nav-dot" data-nav-for="p1-q7">I.8</div>
+<div class="nav-dot" data-nav-for="p1-q8">I.9</div>
+<div class="nav-dot" data-nav-for="p1-q9">I.10</div>
+<div class="nav-dot" data-nav-for="p1-q10">I.11</div>
+<div class="nav-dot" data-nav-for="p1-q11">I.12</div>
+</div>
+<div class="nav-group-title">Phần II (2 câu)</div><div class="nav-grid">
+<div class="nav-dot" data-nav-for="p2-q0">II.1</div>
+<div class="nav-dot" data-nav-for="p2-q1">II.2</div>
+</div>
+<div class="nav-group-title">Phần III (4 câu)</div><div class="nav-grid">
+<div class="nav-dot" data-nav-for="p3-q0">III.1</div>
+<div class="nav-dot" data-nav-for="p3-q1">III.2</div>
+<div class="nav-dot" data-nav-for="p3-q2">III.3</div>
+<div class="nav-dot" data-nav-for="p3-q3">III.4</div>
+</div>
+<div class="nav-group-title">Phần IV (2 câu)</div><div class="nav-grid">
+<div class="nav-dot" data-nav-for="p4-q0">IV.1</div>
+<div class="nav-dot" data-nav-for="p4-q1">IV.2</div>
+</div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Mobile Sticky Bottom Bar -->
+    <div class="mobile-bar" id="mobileBar">
+      <button type="button" class="btn btn-outline" id="openDrawerBtn" style="flex:1.2;">
+        <span>☰ Câu hỏi (<span id="mobDoneCount">0</span>/20)</span>
+      </button>
+      <button type="button" class="btn btn-primary" id="mobSubmitBtn" style="flex:1;">
+        📝 Nộp bài
+      </button>
+      <button type="button" class="btn btn-outline" id="mobTopBtn" title="Lên đầu trang" style="padding:8px 12px;">
+        ⬆️
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Slide-up Drawer -->
+    <div class="drawer-backdrop" id="navDrawer">
+      <div class="drawer-sheet" onclick="event.stopPropagation()">
+        <div class="drawer-head">
+          <div style="font-weight:700; font-size:1rem;">Danh sách câu hỏi (<span id="drawerDoneCount">0</span>/20)</div>
+          <button type="button" class="btn btn-outline" id="closeDrawerBtn" style="padding:5px 12px;">✕ Đóng</button>
+        </div>
+        <div id="drawerNavContent"></div>
+      </div>
+    </div>
+
+    <!-- Custom Modal (Replaces alert / confirm / prompt cleanly in WebViews) -->
+    <div class="cx-backdrop" id="cxModal">
+      <div class="cx-card" onclick="event.stopPropagation()">
+        <div id="cxModalContent"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.onerror = function(msg) {
+      var err = document.getElementById('jserr');
+      if (err) {
+        err.style.display = 'block';
+        err.textContent = 'Thiết bị đang dùng chưa hỗ trợ đầy đủ chế độ tương tác (' + msg + '). Tạm thời dùng Bản đọc bên dưới hoặc mở bằng Chrome / Safari.';
+      }
+    };
+  </script>
+
+  <script>
+    (function() {
+      'use strict';
+
+      var EXAM_DATA = {"meta": {"title": "ĐỀ KIỂM TRA THỬ CUỐI HỌC KÌ I – ĐỀ SỐ 01 (MỨC ĐỘ TB – KHÁ)", "brand_short": "Đề Thử HKI • Toán 10", "org": "TỔ TOÁN – TRƯỜNG THPT VÀ THPT TÂY SƠN", "school": "ÔN TẬP CUỐI HỌC KÌ I – NĂM HỌC 2026 – 2027", "subject": "MÔN: TOÁN – LỚP 10", "date": "Bám sát Khung Ma trận & Bản đặc tả mới • Thời gian làm bài: 90 phút", "code": "DE_THU_01_TB_KHA", "author": "", "copyright": "", "classes": ["10A9", "10A10"], "duration_minutes": 90, "p1_point": 0.25, "p3_point": 0.5, "google_sheet_url": "", "style": "exam_online", "slug": "de_thu_01_tb_kha_toan_10"}, "part1": [{"id": 1, "stem": "Trong các câu sau, câu nào là một mệnh đề toán học?", "fig": "", "options": ["Hôm nay trời nhiều mây quá!", "Số $17$ là số nguyên tố.", "Bạn đã ôn tập xong chương Vectơ chưa?", "$2x + 1 > 5$."], "answer": 1, "solution": "Câu B là khẳng định đúng (tính đúng sai xác định) nên là mệnh đề toán học. Chọn B.", "hints": []}, {"id": 2, "stem": "Cho mệnh đề $P: \"\\forall x \\in \\mathbb{R}, x^2 + 1 \\ge 2x\"$. Mệnh đề phủ định của $P$ là:", "fig": "", "options": ["$\\exists x \\in \\mathbb{R}, x^2 + 1 < 2x$", "$\\exists x \\in \\mathbb{R}, x^2 + 1 \\le 2x$", "$\\forall x \\in \\mathbb{R}, x^2 + 1 < 2x$", "$\\exists x \\in \\mathbb{R}, x^2 + 1 > 2x$"], "answer": 0, "solution": "Phủ định của $\\forall$ là $\\exists$, và phủ định của $\\ge$ là $<$. Vậy $\\overline{P}: \"\\exists x \\in \\mathbb{R}, x^2 + 1 < 2x\"$. Chọn A.", "hints": []}, {"id": 3, "stem": "Cho hai tập hợp $A = \\{1; 2; 3; 5; 7\\}$ và $B = \\{2; 4; 5; 6; 8\\}$. Tập hợp $A \\setminus B$ là:", "fig": "", "options": ["$\\{2; 5\\}$", "$\\{1; 3; 7\\}$", "$\\{4; 6; 8\\}$", "$\\{1; 2; 3; 4; 5; 6; 7; 8\\}$"], "answer": 1, "solution": "$A \\setminus B$ gồm các phần tử thuộc $A$ nhưng không thuộc $B$, suy ra $A \\setminus B = \\{1; 3; 7\\}$. Chọn B.", "hints": []}, {"id": 4, "stem": "Cặp số $(x; y)$ nào sau đây là một nghiệm của bất phương trình $3x - 2y < 5$?", "fig": "", "options": ["$(3; 1)$", "$(2; 0)$", "$(1; -1)$", "$(2; 1)$"], "answer": 3, "solution": "Thay $(2; 1)$ vào vế trái: $3 \\cdot 2 - 2 \\cdot 1 = 4 < 5$ (đúng). Các cặp còn lại cho giá trị $3x - 2y \\ge 5$. Chọn D.", "hints": []}, {"id": 5, "stem": "Phần không bị gạch chéo (không kể bờ đường thẳng nét đứt) ở hình vẽ bên dưới biểu diễn miền nghiệm của bất phương trình nào sau đây?", "fig": "<svg class=\"fig\" viewBox=\"0 0 320 220\" width=\"300\" height=\"206\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Miền nghiệm bất phương trình\">\n  <defs>\n    <pattern id=\"hatchC5\" width=\"9\" height=\"9\" patternTransform=\"rotate(45 0 0)\" patternUnits=\"userSpaceOnUse\">\n      <line x1=\"0\" y1=\"0\" x2=\"0\" y2=\"9\" stroke=\"#64748b\" stroke-width=\"1.3\"/>\n    <\/pattern>\n    <marker id=\"arrC5\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\">\n      <path d=\"M 0 1.5 L 10 5 L 0 8.5 z\" fill=\"#0f172a\"/>\n    <\/marker>\n    <clipPath id=\"boxC5\">\n      <rect x=\"20\" y=\"15\" width=\"275\" height=\"190\"/>\n    <\/clipPath>\n  <\/defs>\n  <polygon points=\"20,15 295,15 295,87.5 60,205 20,205\" fill=\"url(#hatchC5)\" clip-path=\"url(#boxC5)\"/>\n  <line x1=\"20\" y1=\"130\" x2=\"302\" y2=\"130\" stroke=\"#0f172a\" stroke-width=\"1.6\" marker-end=\"url(#arrC5)\"/>\n  <line x1=\"120\" y1=\"208\" x2=\"120\" y2=\"12\" stroke=\"#0f172a\" stroke-width=\"1.6\" marker-end=\"url(#arrC5)\"/>\n  <line x1=\"55\" y1=\"207.5\" x2=\"295\" y2=\"87.5\" stroke=\"#0f172a\" stroke-width=\"2\" stroke-dasharray=\"6 4\" clip-path=\"url(#boxC5)\"/>\n  <circle cx=\"210\" cy=\"130\" r=\"3.6\" fill=\"#0f172a\"/>\n  <circle cx=\"120\" cy=\"175\" r=\"3.6\" fill=\"#0f172a\"/>\n  <text x=\"295\" y=\"146\" font-family=\"Times New Roman, serif\" font-style=\"italic\" font-size=\"14\" fill=\"#0f172a\">x<\/text>\n  <text x=\"106\" y=\"22\" font-family=\"Times New Roman, serif\" font-style=\"italic\" font-size=\"14\" fill=\"#0f172a\">y<\/text>\n  <text x=\"106\" y=\"145\" font-family=\"Times New Roman, serif\" font-style=\"italic\" font-size=\"13\" fill=\"#0f172a\">O<\/text>\n  <text x=\"207\" y=\"147\" font-family=\"Times New Roman, serif\" font-size=\"13\" fill=\"#0f172a\">2<\/text>\n  <text x=\"98\" y=\"180\" font-family=\"Times New Roman, serif\" font-size=\"13\" fill=\"#0f172a\">-1<\/text>\n<\/svg>", "options": ["$x - 2y > 2$", "$x - 2y < 2$", "$x - 2y \\ge 2$", "$2x - y > 2$"], "answer": 0, "solution": "Đường thẳng bờ nét đứt qua $(2; 0)$ và $(0; -1)$ có phương trình $x - 2y = 2$. Gốc $O(0; 0)$ nằm ở phần bị gạch nên không thuộc miền nghiệm; do $0 - 2 \\cdot 0 = 0 < 2$ nên miền nghiệm là $x - 2y > 2$. Chọn A.", "hints": []}, {"id": 6, "stem": "Cho hai góc $\\alpha$ và $\\beta$ bù nhau ($\\alpha + \\beta = 180^\\circ$). Khẳng định nào sau đây đúng?", "fig": "", "options": ["$\\sin \\alpha = -\\sin \\beta$", "$\\cos \\alpha = \\cos \\beta$", "$\\sin \\alpha = \\sin \\beta$", "$\\tan \\alpha = \\tan \\beta$"], "answer": 2, "solution": "Hai góc bù nhau có $\\sin \\alpha = \\sin \\beta$. Chọn C.", "hints": []}, {"id": 7, "stem": "Trong tam giác $ABC$ có $BC = a$, $AC = b$, $AB = c$ và bán kính đường tròn ngoại tiếp $R$. Khẳng định nào sau đây đúng?", "fig": "", "options": ["$a^2 = b^2 + c^2 + 2bc\\cos A$", "$a^2 = b^2 + c^2 - bc\\cos A$", "$\\dfrac{a}{\\sin A} = \\dfrac{b}{\\sin B} = \\dfrac{c}{\\sin C} = R$", "$\\dfrac{a}{\\sin A} = \\dfrac{b}{\\sin B} = \\dfrac{c}{\\sin C} = 2R$"], "answer": 3, "solution": "Theo định lí sin trong tam giác $ABC$: $\\dfrac{a}{\\sin A} = \\dfrac{b}{\\sin B} = \\dfrac{c}{\\sin C} = 2R$. Chọn D.", "hints": []}, {"id": 8, "stem": "Cho hình bình hành $ABCD$ tâm $O$. Đẳng thức nào sau đây đúng?", "fig": "", "options": ["$\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{BD}$", "$\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{CA}$", "$\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}$", "$\\overrightarrow{OA} + \\overrightarrow{OB} = \\vec{0}$"], "answer": 2, "solution": "Theo quy tắc hình bình hành $ABCD$, ta có $\\overrightarrow{AB} + \\overrightarrow{AD} = \\overrightarrow{AC}$. Chọn C.", "hints": []}, {"id": 9, "stem": "Trong mặt phẳng tọa độ $Oxy$, cho $\\vec{u} = 4\\vec{i} - 3\\vec{j}$. Tọa độ và độ dài của vectơ $\\vec{u}$ lần lượt là:", "fig": "", "options": ["$(-3; 4)$ và $5$", "$(4; -3)$ và $5$", "$(4; 3)$ và $7$", "$(4; -3)$ và $25$"], "answer": 1, "solution": "Ta có $\\vec{u} = (4; -3)$ và $|\\vec{u}| = \\sqrt{4^2 + (-3)^2} = 5$. Chọn B.", "hints": []}, {"id": 10, "stem": "Trong mặt phẳng tọa độ $Oxy$, cho tam giác $ABC$ có $A(1; -2)$, $B(4; 5)$ và $C(-2; 3)$. Trọng tâm $G$ của tam giác $ABC$ có tọa độ là:", "fig": "", "options": ["$G(1; 2)$", "$G(3; 6)$", "$G(1; 3)$", "$G(2; 2)$"], "answer": 0, "solution": "$x_G = \\dfrac{1 + 4 + (-2)}{3} = 1$, $y_G = \\dfrac{-2 + 5 + 3}{3} = 2$. Vậy $G(1; 2)$. Chọn A.", "hints": []}, {"id": 11, "stem": "Cho số gần đúng $a = 24756$ với độ chính xác $d = 300$. Số quy tròn của $a$ là:", "fig": "", "options": ["$24700$", "$24800$", "$25000$", "$24000$"], "answer": 2, "solution": "Chữ số khác $0$ đầu tiên của $d = 300$ ở hàng trăm nên quy tròn $a = 24756$ đến hàng nghìn. Chữ số hàng trăm là $7 \\ge 5$ nên số quy tròn là $25000$. Chọn C.", "hints": []}, {"id": 12, "stem": "Cho mẫu số liệu về số sách mượn trong tuần của $9$ học sinh: $3; 5; 4; 7; 6; 8; 2; 5; 9$. Khoảng biến thiên $R$ và trung vị $M_e$ của mẫu số liệu lần lượt là:", "fig": "", "options": ["$R = 7$ và $M_e = 5$", "$R = 6$ và $M_e = 5$", "$R = 7$ và $M_e = 6$", "$R = 9$ và $M_e = 5$"], "answer": 0, "solution": "Sắp xếp mẫu: $2; 3; 4; 5; 5; 6; 7; 8; 9$. Suy ra $R = 9 - 2 = 7$ và số đứng chính giữa thứ $5$ là $M_e = 5$. Chọn A.", "hints": []}], "part2": [{"id": 13, "stem": "Cho tam giác $ABC$ có độ dài ba cạnh $BC = a = 7$, $AC = b = 5$, $AB = c = 3$. Xét tính đúng sai của các khẳng định sau:", "fig": "", "items": [{"key": "a", "text": "$\\cos A = \\dfrac{b^2 + c^2 - a^2}{2bc}$.", "answer": true, "explanation": "Đây là hệ quả định lí côsin trong tam giác."}, {"key": "b", "text": "Nửa chu vi của tam giác $ABC$ là $p = 15$.", "answer": false, "explanation": "Nửa chu vi $p = \\dfrac{7 + 5 + 3}{2} = 7{,}5$."}, {"key": "c", "text": "Số đo góc $A$ bằng $120^\\circ$.", "answer": true, "explanation": "$\\cos A = \\dfrac{25 + 9 - 49}{2 \\cdot 5 \\cdot 3} = -\\dfrac{1}{2} \\Rightarrow A = 120^\\circ$."}, {"key": "d", "text": "Diện tích tam giác $ABC$ là $S = \\dfrac{15\\sqrt{3}}{4}$ và bán kính đường tròn ngoại tiếp là $R = \\dfrac{7\\sqrt{3}}{3}$.", "answer": true, "explanation": "$S = \\dfrac{1}{2}bc\\sin A = \\dfrac{1}{2} \\cdot 5 \\cdot 3 \\cdot \\dfrac{\\sqrt{3}}{2} = \\dfrac{15\\sqrt{3}}{4}$ và $R = \\dfrac{a}{2\\sin A} = \\dfrac{7}{2 \\cdot \\frac{\\sqrt{3}}{2}} = \\dfrac{7\\sqrt{3}}{3}$."}], "solution": "<div style=\"margin-bottom:6px;\"><b>Ý a) [Đáp án: Đúng]:<\/b> Đây là hệ quả định lí côsin trong tam giác.<\/div><div style=\"margin-bottom:6px;\"><b>Ý b) [Đáp án: Sai]:<\/b> Nửa chu vi $p = \\dfrac{7 + 5 + 3}{2} = 7{,}5$.<\/div><div style=\"margin-bottom:6px;\"><b>Ý c) [Đáp án: Đúng]:<\/b> $\\cos A = \\dfrac{25 + 9 - 49}{2 \\cdot 5 \\cdot 3} = -\\dfrac{1}{2} \\Rightarrow A = 120^\\circ$.<\/div><div style=\"margin-bottom:6px;\"><b>Ý d) [Đáp án: Đúng]:<\/b> $S = \\dfrac{1}{2}bc\\sin A = \\dfrac{1}{2} \\cdot 5 \\cdot 3 \\cdot \\dfrac{\\sqrt{3}}{2} = \\dfrac{15\\sqrt{3}}{4}$ và $R = \\dfrac{a}{2\\sin A} = \\dfrac{7}{2 \\cdot \\frac{\\sqrt{3}}{2}} = \\dfrac{7\\sqrt{3}}{3}$.<\/div>", "hints": []}, {"id": 14, "stem": "Điểm kiểm tra môn Toán của $10$ học sinh tổ 1 được ghi lại như sau: $5; 6; 6; 7; 7; 8; 8; 8; 9; 10$. Xét tính đúng sai của các khẳng định sau:", "fig": "", "items": [{"key": "a", "text": "Cỡ mẫu là $n = 10$ và mốt của mẫu số liệu là $M_o = 8$.", "answer": true, "explanation": "Mẫu có $10$ số liệu, giá trị $8$ xuất hiện nhiều nhất ($3$ lần) nên $M_o = 8$."}, {"key": "b", "text": "Số trung bình cộng của mẫu số liệu là $\\bar{x} = 7{,}4$.", "answer": true, "explanation": "$\\bar{x} = \\dfrac{5 + 6 + 6 + 7 + 7 + 8 + 8 + 8 + 9 + 10}{10} = \\dfrac{74}{10} = 7{,}4$."}, {"key": "c", "text": "Trung vị của mẫu số liệu là $M_e = 7$.", "answer": false, "explanation": "Trung vị là trung bình cộng hai số đứng giữa thứ $5$ và thứ $6$: $M_e = \\dfrac{7 + 8}{2} = 7{,}5$."}, {"key": "d", "text": "Khoảng tứ phân vị $\\Delta_Q = 2$ và phương sai $s^2 = 2{,}04$.", "answer": true, "explanation": "Nửa dưới $5; 6; 6; 7; 7 \\Rightarrow Q_1 = 6$, nửa trên $8; 8; 8; 9; 10 \\Rightarrow Q_3 = 8 \\Rightarrow \\Delta_Q = 2$; phương sai $s^2 = \\dfrac{20{,}4}{10} = 2{,}04$."}], "solution": "<div style=\"margin-bottom:6px;\"><b>Ý a) [Đáp án: Đúng]:<\/b> Mẫu có $10$ số liệu, giá trị $8$ xuất hiện nhiều nhất ($3$ lần) nên $M_o = 8$.<\/div><div style=\"margin-bottom:6px;\"><b>Ý b) [Đáp án: Đúng]:<\/b> $\\bar{x} = \\dfrac{5 + 6 + 6 + 7 + 7 + 8 + 8 + 8 + 9 + 10}{10} = \\dfrac{74}{10} = 7{,}4$.<\/div><div style=\"margin-bottom:6px;\"><b>Ý c) [Đáp án: Sai]:<\/b> Trung vị là trung bình cộng hai số đứng giữa thứ $5$ và thứ $6$: $M_e = \\dfrac{7 + 8}{2} = 7{,}5$.<\/div><div style=\"margin-bottom:6px;\"><b>Ý d) [Đáp án: Đúng]:<\/b> Nửa dưới $5; 6; 6; 7; 7 \\Rightarrow Q_1 = 6$, nửa trên $8; 8; 8; 9; 10 \\Rightarrow Q_3 = 8 \\Rightarrow \\Delta_Q = 2$; phương sai $s^2 = \\dfrac{20{,}4}{10} = 2{,}04$.<\/div>", "hints": []}], "part3": [{"id": 15, "stem": "Cho hai tập hợp $A = [-3; 4)$ và $B = (1; 7]$. Tập hợp $A \\setminus B$ có bao nhiêu phần tử là số nguyên?", "fig": "", "accepted": ["5"], "solution": "Ta có $A \\setminus B = [-3; 1]$. Các phần tử nguyên thuộc $A \\setminus B$ là $-3; -2; -1; 0; 1$, gồm $5$ phần tử.", "hints": []}, {"id": 16, "stem": "Lớp 10A có $45$ học sinh, trong đó có $22$ em thích môn Toán, $19$ em thích môn Vật lí, $17$ em thích môn Hóa học. Biết có $8$ em thích cả Toán và Vật lí, $7$ em thích cả Vật lí và Hóa học, $6$ em thích cả Toán và Hóa học, và $5$ em không thích môn nào trong ba môn trên. Hỏi có bao nhiêu học sinh thích cả ba môn Toán, Vật lí và Hóa học?", "fig": "", "accepted": ["3"], "solution": "Số học sinh thích ít nhất một trong ba môn là $45 - 5 = 40$ (em). Gọi $x$ là số học sinh thích cả ba môn. Theo công thức Ven 3 tập hợp: $40 = 22 + 19 + 17 - 8 - 7 - 6 + x \\Rightarrow x = 3$.", "hints": []}, {"id": 17, "stem": "Hai chiếc tàu thủy cùng xuất phát từ vị trí $A$, đi thẳng theo hai hướng tạo với nhau một góc $60^\\circ$ (như hình vẽ). Tàu thứ nhất đi được quãng đường $AB = 15\\text{ km}$, tàu thứ hai đi được quãng đường $AC = 40\\text{ km}$. Khi đó hai tàu cách nhau bao nhiêu kilômét?", "fig": "<svg class=\"fig\" viewBox=\"0 0 360 190\" width=\"320\" height=\"169\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"Hai tàu thủy xuất phát từ A\">\n  <defs>\n    <marker id=\"arrBlue\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto\">\n      <path d=\"M 0 1.5 L 10 5 L 0 8.5 z\" fill=\"#1d4ed8\"/>\n    <\/marker>\n  <\/defs>\n  <path d=\"M 90 145 A 30 30 0 0 0 75 119\" fill=\"none\" stroke=\"#475569\" stroke-width=\"1.4\"/>\n  <line x1=\"60\" y1=\"145\" x2=\"110\" y2=\"58\" stroke=\"#1d4ed8\" stroke-width=\"2.2\" marker-end=\"url(#arrBlue)\"/>\n  <line x1=\"60\" y1=\"145\" x2=\"304\" y2=\"145\" stroke=\"#1d4ed8\" stroke-width=\"2.2\" marker-end=\"url(#arrBlue)\"/>\n  <line x1=\"112\" y1=\"54\" x2=\"310\" y2=\"145\" stroke=\"#dc2626\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/>\n  <circle cx=\"60\" cy=\"145\" r=\"4\" fill=\"#0f172a\"/>\n  <circle cx=\"112\" cy=\"54\" r=\"4\" fill=\"#1d4ed8\"/>\n  <circle cx=\"310\" cy=\"145\" r=\"4\" fill=\"#1d4ed8\"/>\n  <text x=\"44\" y=\"156\" font-family=\"Times New Roman, serif\" font-style=\"italic\" font-weight=\"bold\" font-size=\"14\" fill=\"#0f172a\">A<\/text>\n  <text x=\"108\" y=\"42\" font-family=\"Times New Roman, serif\" font-style=\"italic\" font-weight=\"bold\" font-size=\"14\" fill=\"#0f172a\">B<\/text>\n  <text x=\"320\" y=\"152\" font-family=\"Times New Roman, serif\" font-style=\"italic\" font-weight=\"bold\" font-size=\"14\" fill=\"#0f172a\">C<\/text>\n  <text x=\"64\" y=\"102\" transform=\"rotate(-60 76 102)\" font-family=\"Times New Roman, serif\" font-size=\"13\" fill=\"#0f172a\">15 km<\/text>\n  <text x=\"172\" y=\"164\" font-family=\"Times New Roman, serif\" font-size=\"13\" fill=\"#0f172a\">40 km<\/text>\n  <text x=\"95\" y=\"136\" font-family=\"Times New Roman, serif\" font-size=\"13\" fill=\"#0f172a\">60°<\/text>\n  <text x=\"206\" y=\"86\" font-family=\"Times New Roman, serif\" font-style=\"italic\" font-size=\"13\" fill=\"#dc2626\">BC = ?<\/text>\n<\/svg>", "accepted": ["35"], "solution": "Áp dụng định lí côsin trong tam giác $ABC$: $BC = \\sqrt{15^2 + 40^2 - 2 \\cdot 15 \\cdot 40 \\cdot \\cos 60^\\circ} = \\sqrt{225 + 1600 - 600} = \\sqrt{1225} = 35\\text{ (km)}$.", "hints": []}, {"id": 18, "stem": "Trong mặt phẳng tọa độ $Oxy$, cho ba điểm $A(1; 2)$, $B(4; 6)$ và $C(2; -1)$. Biết điểm $D(a; b)$ thỏa mãn tứ giác $ABCD$ là hình bình hành. Tính giá trị biểu thức $T = 2a - b$.", "fig": "", "accepted": ["3"], "solution": "Để $ABCD$ là hình bình hành thì $\\overrightarrow{AB} = \\overrightarrow{DC} \\Leftrightarrow (3; 4) = (2 - a; -1 - b) \\Leftrightarrow a = -1, b = -5$. Vậy $T = 2(-1) - (-5) = 3$.", "hints": []}], "part4": [{"id": 19, "stem": "<b>Bài toán tối ưu thực tế (1,0 điểm):<\/b> Một cơ sở làm bánh dự định sản xuất hai loại bánh $X$ và $Y$. Để làm $1\\text{ kg}$ bánh loại $X$ cần $2\\text{ kg}$ bột mì và $1\\text{ kg}$ đường; để làm $1\\text{ kg}$ bánh loại $Y$ cần $1\\text{ kg}$ bột mì và $2\\text{ kg}$ đường. Biết cơ sở chỉ có tối đa $8\\text{ kg}$ bột mì và $10\\text{ kg}$ đường. Tiền lãi thu được khi bán $1\\text{ kg}$ bánh loại $X$ là $40$ nghìn đồng và $1\\text{ kg}$ bánh loại $Y$ là $50$ nghìn đồng.<br>Hãy thiết lập hệ bất phương trình bậc nhất hai ẩn mô tả điều kiện sản xuất và tìm số kilôgam bánh mỗi loại cần sản xuất để cơ sở thu được tiền lãi lớn nhất.", "fig": "", "solution": "Gọi $x, y$ lần lượt là số kilôgam bánh loại $X$ và loại $Y$ cần sản xuất ($x \\ge 0, y \\ge 0$).<br>Hệ bất phương trình điều kiện: $\\begin{cases} x \\ge 0 \\\\ y \\ge 0 \\\\ 2x + y \\le 8 \\\\ x + 2y \\le 10 \\end{cases}$ và hàm tiền lãi $F(x; y) = 40x + 50y$ (nghìn đồng).<br>Miền nghiệm là tứ giác $OABC$ với các đỉnh $O(0; 0)$, $A(4; 0)$, $B(2; 4)$ (giao điểm của $2x+y=8$ và $x+2y=10$), $C(0; 5)$.<br>Tính giá trị tại các đỉnh: $F(0;0) = 0$; $F(4;0) = 160$; $F(2;4) = 280$; $F(0;5) = 250$.<br>Vậy cần sản xuất $2\\text{ kg}$ bánh loại $X$ và $4\\text{ kg}$ bánh loại $Y$ để đạt tiền lãi lớn nhất là $280$ nghìn đồng.", "hints": []}, {"id": 20, "stem": "<b>Vectơ và Các phép toán (0,5 điểm):<\/b> Cho bốn điểm $A, B, C, D$ bất kì và gọi $M, N$ lần lượt là trung điểm của hai đoạn thẳng $AB$ và $CD$. Chứng minh rằng $\\overrightarrow{AB} + \\overrightarrow{CD} = \\overrightarrow{AD} + \\overrightarrow{CB}$ và $2\\overrightarrow{MN} = \\overrightarrow{AC} + \\overrightarrow{BD}$.", "fig": "", "solution": "Theo quy tắc ba điểm: $\\overrightarrow{AB} + \\overrightarrow{CD} = (\\overrightarrow{AD} + \\overrightarrow{DB}) + (\\overrightarrow{CB} + \\overrightarrow{BD}) = \\overrightarrow{AD} + \\overrightarrow{CB} + (\\overrightarrow{DB} + \\overrightarrow{BD}) = \\overrightarrow{AD} + \\overrightarrow{CB}$.<br>Vì $M, N$ lần lượt là trung điểm $AB, CD$ nên $\\overrightarrow{MA} + \\overrightarrow{MB} = \\vec{0}$ và $\\overrightarrow{CN} + \\overrightarrow{DN} = \\vec{0}$. Ta có $\\overrightarrow{MN} = \\overrightarrow{MA} + \\overrightarrow{AC} + \\overrightarrow{CN}$ và $\\overrightarrow{MN} = \\overrightarrow{MB} + \\overrightarrow{BD} + \\overrightarrow{DN}$. Cộng hai đẳng thức theo vế ta được $2\\overrightarrow{MN} = \\overrightarrow{AC} + \\overrightarrow{BD}$.", "hints": []}], "totalQuestions": 20};
+      var totalQuestions = EXAM_DATA.totalQuestions || 0;
+      var durationSec = (EXAM_DATA.meta && EXAM_DATA.meta.duration_minutes ? EXAM_DATA.meta.duration_minutes : 90) * 60;
+      var storageKey = 'exam_state_' + ((EXAM_DATA.meta && EXAM_DATA.meta.slug) || 'default');
+
+      var userState = {
+        studentName: '',
+        studentClass: '',
+        p1: {},
+        p2: {},
+        p3: {},
+        submitted: false,
+        remainingSeconds: durationSec,
+        tabSwitches: 0
+      };
+      var timerInterval = null;
+      var lastSyncPayload = null;
+
+      function byId(id) { return document.getElementById(id); }
+
+      function escapeHtml(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+
+      /* Safe storage wrapper (handles strict private webviews gracefully) */
+      function saveState() {
+        try {
+          localStorage.setItem(storageKey, JSON.stringify(userState));
+        } catch (e) {}
+      }
+
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(storageKey);
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object' && !parsed.submitted) {
+            if (typeof parsed.studentName === 'string') userState.studentName = parsed.studentName;
+            if (typeof parsed.studentClass === 'string') userState.studentClass = parsed.studentClass;
+            if (parsed.p1) userState.p1 = parsed.p1;
+            if (parsed.p2) userState.p2 = parsed.p2;
+            if (parsed.p3) userState.p3 = parsed.p3;
+            if (typeof parsed.remainingSeconds === 'number' && parsed.remainingSeconds > 0 && parsed.remainingSeconds <= durationSec) {
+              userState.remainingSeconds = parsed.remainingSeconds;
+            }
+          }
+        } catch (e) {}
+      }
+
+      /* Custom Modal System (Zero window.alert/confirm blocking on Zalo WebView!) */
+      function openModal(html) {
+        var box = byId('cxModal');
+        var content = byId('cxModalContent');
+        if (!box || !content) return;
+        content.innerHTML = html;
+        box.classList.add('open');
+      }
+
+      function closeModal() {
+        var box = byId('cxModal');
+        if (box) box.classList.remove('open');
+      }
+
+      function formatTime(sec) {
+        var s = Math.max(0, Math.floor(sec));
+        var m = Math.floor(s / 60);
+        var r = s % 60;
+        return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+      }
+
+      function updateTimerUI() {
+        var t = byId('timerText');
+        var p = byId('timerPill');
+        if (t) t.textContent = formatTime(userState.remainingSeconds);
+        if (p) {
+          if (userState.remainingSeconds <= 300) p.classList.add('timer-warn');
+          else p.classList.remove('timer-warn');
+        }
+      }
+
+      function startTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+        updateTimerUI();
+        timerInterval = setInterval(function() {
+          if (userState.submitted) { clearInterval(timerInterval); return; }
+          userState.remainingSeconds--;
+          if (userState.remainingSeconds % 5 === 0) saveState();
+          updateTimerUI();
+          if (userState.remainingSeconds <= 0) {
+            clearInterval(timerInterval);
+            handleAutoTimeout();
+          }
+        }, 1000);
+      }
+
+      function handleAutoTimeout() {
+        if (userState.submitted) return;
+        userState.lockedByTimeout = true;
+        var nameVal = (userState.studentName || (byId('studentName') ? byId('studentName').value : '') || '').trim();
+        var classVal = (userState.studentClass || (byId('studentClass') ? byId('studentClass').value : '') || '').trim();
+        if (nameVal && classVal) {
+          userState.studentName = nameVal;
+          userState.studentClass = classVal;
+          gradeAndFinish(true);
+          return;
+        }
+        openModal(
+          '<h3 class="cx-title" style="color:#dc2626;">⏰ Đã hết thời gian làm bài!</h3>' +
+          '<div class="cx-body" style="margin-bottom:10px;">Hệ thống đã khóa bài làm. Em vui lòng điền <b>Họ và tên</b> và chọn đúng <b>Lớp</b> để ghi nhận điểm vào bảng của Thầy/Cô:</div>' +
+          '<input type="text" id="modalNameInput" class="field-control" placeholder="Họ và tên học sinh..." value="' + escapeHtml(nameVal) + '" style="margin-bottom:8px;">' +
+          buildClassControlHtml('modalClassInput', classVal) +
+          '<div class="cx-actions" style="margin-top:12px; justify-content:flex-end;">' +
+            '<button type="button" class="btn btn-primary" id="cxTimeoutSubmitBtn">📤 Ghi nhận & Xem điểm</button>' +
+          '</div>'
+        );
+        byId('cxTimeoutSubmitBtn').onclick = function() {
+          var mn = byId('modalNameInput');
+          var mc = byId('modalClassInput');
+          var n = mn ? mn.value.trim() : '';
+          var c = mc ? mc.value.trim() : '';
+          if (!n || !c) {
+            if (mn) mn.style.borderColor = !n ? '#dc2626' : '#cbd5e1';
+            if (mc) mc.style.borderColor = !c ? '#dc2626' : '#cbd5e1';
+            return;
+          }
+          userState.studentName = n;
+          userState.studentClass = c;
+          if (byId('studentName')) byId('studentName').value = n;
+          if (byId('studentClass')) byId('studentClass').value = c;
+          closeModal();
+          gradeAndFinish(true);
+        };
+      }
+
+      function applySavedUiSelections() {
+        var nameInp = byId('studentName');
+        var classInp = byId('studentClass');
+        if (nameInp && userState.studentName) nameInp.value = userState.studentName;
+        if (classInp && userState.studentClass) classInp.value = userState.studentClass;
+
+        Object.keys(userState.p1).forEach(function(idx) {
+          var oIdx = userState.p1[idx];
+          var el = byId('opt-p1-q' + idx + '-' + oIdx);
+          if (el) el.classList.add('selected');
+        });
+        Object.keys(userState.p2).forEach(function(idx) {
+          var arr = userState.p2[idx] || {};
+          Object.keys(arr).forEach(function(k) {
+            var val = arr[k];
+            var btn = byId('tfbtn-p2-q' + idx + '-' + k + '-' + (val ? 'T' : 'F'));
+            if (btn) btn.classList.add(val ? 'active-true' : 'active-false');
+          });
+        });
+        Object.keys(userState.p3).forEach(function(idx) {
+          var inp = byId('sa-p3-q' + idx);
+          if (inp && userState.p3[idx]) inp.value = userState.p3[idx];
+        });
+      }
+
+      function setNavClass(qId, addCls) {
+        var nodes = document.querySelectorAll('[data-nav-for="' + qId + '"]');
+        for (var i = 0; i < nodes.length; i++) {
+          nodes[i].classList.remove('done', 'part', 'res-ok', 'res-part', 'res-err');
+          if (addCls) nodes[i].classList.add(addCls);
+        }
+      }
+
+      function updateProgress() {
+        var done = 0;
+        (EXAM_DATA.part1 || []).forEach(function(q, i) {
+          var qId = 'p1-q' + i;
+          if (userState.p1[i] !== undefined && userState.p1[i] !== null) {
+            done++;
+            if (!userState.submitted) setNavClass(qId, 'done');
+          } else if (!userState.submitted) {
+            setNavClass(qId, '');
+          }
+        });
+        (EXAM_DATA.part2 || []).forEach(function(q, i) {
+          var qId = 'p2-q' + i;
+          var obj = userState.p2[i] || {};
+          var cnt = 0;
+          for (var s = 0; s < (q.items || []).length; s++) {
+            if (obj[s] === true || obj[s] === false) cnt++;
+          }
+          if (cnt === (q.items || []).length && cnt > 0) {
+            done++;
+            if (!userState.submitted) setNavClass(qId, 'done');
+          } else if (cnt > 0) {
+            if (!userState.submitted) setNavClass(qId, 'part');
+          } else if (!userState.submitted) {
+            setNavClass(qId, '');
+          }
+        });
+        (EXAM_DATA.part3 || []).forEach(function(q, i) {
+          var qId = 'p3-q' + i;
+          var v = userState.p3[i];
+          if (v !== undefined && String(v).trim() !== '') {
+            done++;
+            if (!userState.submitted) setNavClass(qId, 'done');
+          } else if (!userState.submitted) {
+            setNavClass(qId, '');
+          }
+        });
+
+        ['doneCount', 'mobDoneCount', 'drawerDoneCount'].forEach(function(id) {
+          var el = byId(id);
+          if (el) el.textContent = String(done);
+        });
+        return done;
+      }
+
+      function scrollToQ(qId) {
+        closeDrawer();
+        var el = byId(qId);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          el.classList.add('highlight');
+          setTimeout(function() { el.classList.remove('highlight'); }, 1200);
+        }
+      }
+
+      function openDrawer() {
+        var drawerContent = byId('drawerNavContent');
+        var desktopNav = byId('navRoot');
+        if (drawerContent && desktopNav && !drawerContent.innerHTML.trim()) {
+          drawerContent.innerHTML = desktopNav.innerHTML;
+          bindNavDots(drawerContent);
+        }
+        var d = byId('navDrawer');
+        if (d) d.classList.add('open');
+      }
+
+      function closeDrawer() {
+        var d = byId('navDrawer');
+        if (d) d.classList.remove('open');
+      }
+
+      function bindNavDots(scope) {
+        var dots = scope.querySelectorAll('.nav-dot[data-nav-for]');
+        for (var i = 0; i < dots.length; i++) {
+          (function(dot) {
+            dot.addEventListener('click', function() {
+              scrollToQ(dot.getAttribute('data-nav-for'));
+            });
+          })(dots[i]);
+        }
+      }
+
+      /* Safe arithmetic parser for student answers (handles 5/2, -3/4, 2,5, 2.5) */
+      function parseMathNum(raw) {
+        var s = String(raw || '').trim().replace(/\s+/g, '').replace(/,/g, '.').replace(/−/g, '-');
+        if (!s) return NaN;
+        if (/^[+-]?\d+(\.\d+)?\/[+-]?\d+(\.\d+)?$/.test(s)) {
+          var parts = s.split('/');
+          var den = parseFloat(parts[1]);
+          if (den !== 0) return parseFloat(parts[0]) / den;
+          return NaN;
+        }
+        if (/^[+-]?(\d+\.?\d*|\.\d+)$/.test(s)) return parseFloat(s);
+        return NaN;
+      }
+
+      function isShortAnsMatch(userVal, acceptedList) {
+        var uRaw = String(userVal || '').trim().replace(/\s+/g, '').replace(/,/g, '.').replace(/−/g, '-');
+        if (!uRaw) return false;
+        var uNum = parseMathNum(uRaw);
+        for (var i = 0; i < acceptedList.length; i++) {
+          var tRaw = String(acceptedList[i] || '').trim().replace(/\s+/g, '').replace(/,/g, '.').replace(/−/g, '-');
+          if (uRaw.toLowerCase() === tRaw.toLowerCase()) return true;
+          var tNum = parseMathNum(tRaw);
+          if (!isNaN(uNum) && !isNaN(tNum) && Math.abs(uNum - tNum) < 1e-4) return true;
+        }
+        return false;
+      }
+
+      function sendToGoogleSheets(payload) {
+        var url = (EXAM_DATA.meta && EXAM_DATA.meta.google_sheet_url) || '';
+        var hasGasBridge = (typeof window.google !== 'undefined' && window.google.script && window.google.script.run);
+        if ((!url || !url.startsWith('http')) && !hasGasBridge) return;
+        lastSyncPayload = payload;
+        var box = byId('gsStatusBox');
+        var msg = byId('gsStatusMsg');
+        var retry = byId('gsRetryBtn');
+        if (box && msg) {
+          box.className = 'gs-status show gs-sending';
+          msg.textContent = '⏳ Đang gửi điểm về bảng tính của Thầy/Cô...';
+          if (retry) retry.style.display = 'none';
+        }
+        if (hasGasBridge && (!url || !url.startsWith('http'))) {
+          try {
+            window.google.script.run
+              .withSuccessHandler(function() {
+                if (box && msg) {
+                  box.className = 'gs-status show gs-ok';
+                  msg.textContent = '✅ Đã lưu kết quả về Google Sheets của Thầy/Cô thành công!';
+                  if (retry) retry.style.display = 'none';
+                }
+              })
+              .withFailureHandler(function() {
+                if (box && msg) {
+                  box.className = 'gs-status show gs-err';
+                  msg.textContent = '⚠️ Chưa gửi được điểm lên Google Sheets. Bấm Gửi lại.';
+                  if (retry) retry.style.display = 'inline-flex';
+                }
+              })
+              .saveExamScore(payload);
+            return;
+          } catch (e) {}
+        }
+        fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        }).then(function() {
+          if (box && msg) {
+            box.className = 'gs-status show gs-ok';
+            msg.textContent = '✅ Đã lưu kết quả về Google Sheets của Thầy/Cô thành công!';
+            if (retry) retry.style.display = 'none';
+          }
+        }).catch(function() {
+          if (box && msg) {
+            box.className = 'gs-status show gs-err';
+            msg.textContent = '⚠️ Mạng yếu nên chưa gửi được điểm lên Google Sheets.';
+            if (retry) retry.style.display = 'inline-flex';
+          }
+        });
+      }
+
+      var STUDENT_ROSTER = {"10A9": ["Trần Lê Phước An", "Hoàng Phan Quỳnh Anh", "Mai Thế Anh", "Trần Quốc Anh", "Lê Tấn Bảo", "Nguyễn Xuân Bình", "Huỳnh Ngọc Thảo Duyên", "Nhị Minh Đại", "Hà Thị Thảo Đan", "Lê Thị Nhã Đang", "Nguyễn Văn Giang", "Phạm Thị Ngân Hà", "Huỳnh Thị Lệ Hậu", "Trương Ngọc Mai Ka", "Châu Tuấn Khang", "Lê Minh Khánh", "Lê Minh Tuấn Kiệt", "Lường Thị Tuyết Lan", "Nguyễn Hà Linh", "Nguyễn Vương Duy Lợi", "Lê Nguyễn Hoàng Mai", "Nguyễn Văn Minh", "Lâm Nguyễn Kim Ngân", "Lê Thanh Ngân", "Lê Vương Bảo Ngân", "Huỳnh Gia Ngọc", "Trần Thị Như Ngọc", "Vũ Ngọc Nhẫn", "Đặng Ngọc Tuyết Nhi", "Hoàng Xuân Hạnh Nhi", "Hoàng Hà Phương", "Võ Trần Đình Thắng", "Nguyễn Nhã Thy", "Lê Thị Thủy Tiên", "Võ Thị Mỹ Tiên", "Dương Huỳnh Nhật Tiến", "Trần Tiến", "Võ Thị Minh Trang", "Nguyễn Lê Bảo Trân", "Nguyễn Xuân Trúc", "Dương Thị Lệ Vy", "Trịnh Thị Tường Vy", "Bùi Lê Kim Yến"], "10A10": ["Hồ Thị Ngọc Anh", "Nguyễn Hoàng Anh", "Trịnh Tuấn Anh", "Lê Thị Hồng Ánh", "Lê Trọng Bách", "Lê Võ Ngọc Diệp", "Phạm Thị Mỹ Duyên", "Trần Cao Trúc Đào", "Nguyễn Thị Hương Giang", "Lương Anh Hiếu", "Phạm Huy Hoàng", "Tô Điểm Hồng", "Bùi Quốc Hùng", "Châu Quốc Hùng", "Ngô Quang Huy", "Nguyễn Gia Huy", "Lê Đăng Khôi", "Nguyễn Ngọc Thiên Kim", "Nguyễn Thị Thùy Linh", "Võ Thị Trúc Linh", "Nguyễn Thị Cẩm Ly", "Nguyễn Thị Huỳnh Mi", "Đặng Ngọc My", "Nguyễn Khải Nam", "Phạm Lê Mẫn Nghi", "Nguyễn Thị Như Ngọc", "Phạm Thị Hồng Ngọc", "Lô Thị Uyển Nhi", "Văn Ngọc Nhi", "Nguyễn Ngọc Minh Như", "Cao Bá Phước", "Nguyễn Minh Phước", "Đặng Minh Tân", "Võ Trần Phương Thủy", "Lê Thị Minh Thư", "Đỗ Thị Thủy Tiên", "Nguyễn Gia Toàn", "Dương Lê Thảo Trang", "Nguyễn Tấn Minh Trung", "Nguyễn Hoàng Anh Việt", "Hà Huy Vũ", "Lê Khánh Vy", "Nguyễn Ngọc Thảo Vy", "Trương Thị Thảo Vy", "Lê Như Ý", "Lê Thị Bảo Yến"]};
+      function populateStudentDropdown(selectEl, inputEl, clsName, selectedName) {
+        if (!selectEl) return;
+        var list = STUDENT_ROSTER[clsName] || [];
+        var opts = '<option value="">' + (list.length ? '-- Chọn họ và tên (' + list.length + ' HS) --' : '-- Chọn lớp trước rồi chọn tên --') + '</option>';
+        var matched = false;
+        for (var idx = 0; idx < list.length; idx++) {
+          var nm = list[idx];
+          var sel = (selectedName === nm) ? ' selected' : '';
+          if (sel) matched = true;
+          opts += '<option value="' + escapeHtml(nm) + '"' + sel + '>' + (idx + 1) + '. ' + escapeHtml(nm) + '</option>';
+        }
+        opts += '<option value="CUSTOM_NAME_INPUT"' + (!matched && selectedName ? ' selected' : '') + '>-- Nhập tên khác --</option>';
+        selectEl.innerHTML = opts;
+        if (inputEl) {
+          if (!matched && selectedName) {
+            inputEl.style.display = 'block';
+            inputEl.value = selectedName;
+          } else if (matched) {
+            inputEl.style.display = 'none';
+            inputEl.value = selectedName;
+          } else {
+            inputEl.style.display = (selectEl.value === 'CUSTOM_NAME_INPUT') ? 'block' : 'none';
+          }
+        }
+      }
+
+      function buildClassControlHtml(elemId, currentVal) {
+        var classes = (EXAM_DATA.meta && Array.isArray(EXAM_DATA.meta.classes)) ? EXAM_DATA.meta.classes : [];
+        if (classes.length > 0) {
+          var opts = '<option value="">-- Chọn lớp của em --</option>';
+          for (var i = 0; i < classes.length; i++) {
+            var cls = String(classes[i] || '').trim();
+            if (!cls) continue;
+            var sel = (currentVal === cls) ? ' selected' : '';
+            opts += '<option value="' + escapeHtml(cls) + '"' + sel + '>' + escapeHtml(cls) + '</option>';
+          }
+          return '<select id="' + elemId + '" class="field-control">' + opts + '</select>';
+        }
+        return '<input type="text" id="' + elemId + '" class="field-control" placeholder="Lớp (VD: 9A)..." value="' + escapeHtml(currentVal || '') + '">';
+      }
+
+      function requestSubmit() {
+        if (userState.submitted) {
+          var banner = byId('resultBanner');
+          if (banner) banner.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
+
+        var nameVal = (byId('studentName') ? byId('studentName').value : '').trim();
+        var classVal = (byId('studentClass') ? byId('studentClass').value : '').trim();
+        var done = updateProgress();
+        var left = Math.max(0, totalQuestions - done);
+
+        var needsInfoHtml = '';
+        if (!nameVal || !classVal) {
+          needsInfoHtml =
+            '<div style="background:#fffbeb; border:1px solid #fcd34d; border-radius:10px; padding:10px 12px; margin-bottom:12px;">' +
+              '<div style="font-weight:700; color:#92400e; margin-bottom:8px;">📋 Chọn lớp và họ tên để xem điểm:</div>' +
+              buildClassControlHtml('modalClassInput', classVal) +
+              '<select id="modalNameSelect" class="field-control" style="margin-top:8px;"><option value="">-- Chọn lớp trước rồi chọn tên --</option></select>' +
+              '<input type="text" id="modalNameInput" class="field-control" placeholder="Nhập họ và tên..." value="' + escapeHtml(nameVal) + '" style="display:none; margin-top:8px;">' +
+            '</div>';
+        }
+
+        var warnText = left > 0
+          ? 'Bạn đã làm <b>' + done + '/' + totalQuestions + '</b> câu (còn <b>' + left + '</b> câu chưa hoàn thành). Bạn có chắc chắn muốn nộp bài ngay?'
+          : 'Bạn đã hoàn thành <b>' + totalQuestions + '/' + totalQuestions + '</b> câu! Xác nhận nộp bài để chấm điểm?';
+
+        openModal(
+          '<h3 class="cx-title">📝 Xác nhận nộp bài</h3>' +
+          needsInfoHtml +
+          '<div class="cx-body">' + warnText + '</div>' +
+          '<div class="cx-actions">' +
+            '<button type="button" class="btn btn-outline" id="cxCancelBtn">Tiếp tục làm</button>' +
+            '<button type="button" class="btn btn-primary" id="cxConfirmSubmitBtn">Nộp bài ngay</button>' +
+          '</div>'
+        );
+
+        var mCls = byId('modalClassInput');
+        var mNSel = byId('modalNameSelect');
+        var mNInp = byId('modalNameInput');
+        if (mCls && mNSel && mNInp) {
+          populateStudentDropdown(mNSel, mNInp, mCls.value, nameVal);
+          mCls.addEventListener('change', function() {
+            mNInp.value = '';
+            populateStudentDropdown(mNSel, mNInp, this.value, '');
+          });
+          mNSel.addEventListener('change', function() {
+            if (this.value === 'CUSTOM_NAME_INPUT') { mNInp.style.display = 'block'; mNInp.value = ''; mNInp.focus(); }
+            else { mNInp.style.display = 'none'; mNInp.value = this.value; }
+          });
+        }
+        byId('cxCancelBtn').onclick = closeModal;
+        byId('cxConfirmSubmitBtn').onclick = function() {
+          var mn = byId('modalNameInput');
+          var mc = byId('modalClassInput');
+          if (mn && mc) {
+            var n = mn.value.trim();
+            var c = mc.value.trim();
+            if (!n || !c) {
+              mn.style.borderColor = !n ? '#dc2626' : '#cbd5e1';
+              mc.style.borderColor = !c ? '#dc2626' : '#cbd5e1';
+              return;
+            }
+            userState.studentName = n;
+            userState.studentClass = c;
+            if (byId('studentClass')) byId('studentClass').value = c;
+            populateStudentDropdown(byId('studentNameSelect'), byId('studentName'), c, n);
+          }
+          closeModal();
+          gradeAndFinish(false);
+        };
+      }
+
+      function gradeAndFinish(isAutoTimeout) {
+        if (userState.submitted) return;
+        userState.submitted = true;
+        if (timerInterval) clearInterval(timerInterval);
+        saveState();
+
+        if (byId('submitBtn')) byId('submitBtn').style.display = 'none';
+        if (byId('mobSubmitBtn')) byId('mobSubmitBtn').style.display = 'none';
+        if (byId('resetBtn')) byId('resetBtn').style.display = 'inline-flex';
+
+        var p1Pt = (EXAM_DATA.meta && EXAM_DATA.meta.p1_point) || 0.25;
+        var p3Pt = (EXAM_DATA.meta && EXAM_DATA.meta.p3_point) || 0.5;
+        var tfMap = [0, 0.1, 0.25, 0.5, 1.0];
+
+        /* 1. Grade Part I */
+        var p1List = EXAM_DATA.part1 || [];
+        var p1Correct = 0;
+        p1List.forEach(function(q, i) {
+          var qId = 'p1-q' + i;
+          var chosen = userState.p1[i];
+          var corr = q.answer;
+          var stEl = byId('st-' + qId);
+          var opts = document.querySelectorAll('.mc-opt[data-qidx="' + i + '"]');
+          for (var o = 0; o < opts.length; o++) {
+            var optEl = opts[o];
+            var oIdx = parseInt(optEl.getAttribute('data-oidx'), 10);
+            optEl.classList.remove('selected');
+            optEl.style.pointerEvents = 'none';
+            if (oIdx === corr) optEl.classList.add('correct');
+            else if (oIdx === chosen && chosen !== corr) optEl.classList.add('wrong');
+          }
+          if (stEl) stEl.classList.add('show');
+          if (chosen === corr) {
+            p1Correct++;
+            if (stEl) { stEl.textContent = 'Đúng (+' + p1Pt.toFixed(2).replace('.', ',') + 'đ)'; stEl.classList.add('st-ok'); }
+            setNavClass(qId, 'res-ok');
+          } else {
+            if (stEl) { stEl.textContent = (chosen === undefined || chosen === null) ? 'Bỏ trống (0đ)' : 'Sai (0đ)'; stEl.classList.add('st-err'); }
+            setNavClass(qId, 'res-err');
+          }
+          var bSol = byId('btn-sol-' + qId);
+          if (bSol) bSol.style.display = 'inline-flex';
+        });
+        var p1Score = Math.round(p1Correct * p1Pt * 100) / 100;
+
+        /* 2. Grade Part II */
+        var p2List = EXAM_DATA.part2 || [];
+        var p2Score = 0;
+        var p2Full = 0;
+        p2List.forEach(function(q, i) {
+          var qId = 'p2-q' + i;
+          var stEl = byId('st-' + qId);
+          var obj = userState.p2[i] || {};
+          var subRight = 0;
+          (q.items || []).forEach(function(it, sIdx) {
+            var uVal = obj[sIdx];
+            var rowEl = byId('tfrow-' + qId + '-' + sIdx);
+            var tagEl = byId('tfans-' + qId + '-' + sIdx);
+            var btnT = byId('tfbtn-' + qId + '-' + sIdx + '-T');
+            var btnF = byId('tfbtn-' + qId + '-' + sIdx + '-F');
+            if (btnT) btnT.disabled = true;
+            if (btnF) btnF.disabled = true;
+            if (tagEl) {
+              tagEl.style.display = 'inline-block';
+              tagEl.textContent = 'Đáp án: ' + (it.answer ? 'Đúng' : 'Sai');
+            }
+            if (uVal === it.answer) {
+              subRight++;
+              if (rowEl) rowEl.classList.add('tf-correct');
+            } else {
+              if (rowEl) rowEl.classList.add('tf-wrong');
+            }
+          });
+          var qPts = tfMap[Math.min(4, subRight)] || 0;
+          p2Score += qPts;
+          if (subRight === (q.items || []).length && subRight > 0) p2Full++;
+          if (stEl) {
+            stEl.classList.add('show');
+            stEl.textContent = 'Đúng ' + subRight + '/' + (q.items || []).length + ' ý (+' + qPts.toFixed(2).replace('.', ',') + 'đ)';
+          }
+          if (subRight === 4) {
+            if (stEl) stEl.classList.add('st-ok');
+            setNavClass(qId, 'res-ok');
+          } else if (subRight > 0) {
+            if (stEl) stEl.classList.add('st-part');
+            setNavClass(qId, 'res-part');
+          } else {
+            if (stEl) stEl.classList.add('st-err');
+            setNavClass(qId, 'res-err');
+          }
+          var bSol = byId('btn-sol-' + qId);
+          if (bSol) bSol.style.display = 'inline-flex';
+        });
+        p2Score = Math.round(p2Score * 100) / 100;
+
+        /* 3. Grade Part III */
+        var p3List = EXAM_DATA.part3 || [];
+        var p3Correct = 0;
+        p3List.forEach(function(q, i) {
+          var qId = 'p3-q' + i;
+          var inp = byId('sa-' + qId);
+          var fb = byId('safb-' + qId);
+          var stEl = byId('st-' + qId);
+          var chips = byId('sachips-' + qId);
+          if (inp) inp.disabled = true;
+          if (chips) chips.style.display = 'none';
+          if (stEl) stEl.classList.add('show');
+
+          var ok = isShortAnsMatch(userState.p3[i], q.accepted || []);
+          if (ok) {
+            p3Correct++;
+            if (inp) inp.classList.add('sa-correct');
+            if (fb) fb.innerHTML = '<span style="color:var(--success);">✓ Chính xác!</span>';
+            if (stEl) { stEl.textContent = 'Đúng (+' + p3Pt.toFixed(2).replace('.', ',') + 'đ)'; stEl.classList.add('st-ok'); }
+            setNavClass(qId, 'res-ok');
+          } else {
+            if (inp) inp.classList.add('sa-wrong');
+            if (fb) fb.innerHTML = '<span style="color:var(--danger);">✗ Đáp án đúng: <strong>' + escapeHtml((q.accepted || [])[0] || '') + '</strong></span>';
+            if (stEl) { stEl.textContent = 'Sai (0đ)'; stEl.classList.add('st-err'); }
+            setNavClass(qId, 'res-err');
+          }
+          var bSol = byId('btn-sol-' + qId);
+          if (bSol) bSol.style.display = 'inline-flex';
+        });
+        var p3Score = Math.round(p3Correct * p3Pt * 100) / 100;
+
+        /* Open Part IV essays if any */
+        (EXAM_DATA.part4 || []).forEach(function(q, i) {
+          var bSol = byId('btn-sol-p4-q' + i);
+          if (bSol) bSol.style.display = 'inline-flex';
+        });
+
+        var maxAutoScore = Math.round((p1List.length * p1Pt + p2List.length * 1.0 + p3List.length * p3Pt) * 100) / 100;
+        var hasEssayPart = (EXAM_DATA.part4 && EXAM_DATA.part4.length > 0);
+        var totalScore = Math.round((p1Score + p2Score + p3Score) * 100) / 100;
+        var spentSec = Math.max(0, durationSec - userState.remainingSeconds);
+        var spentMin = Math.floor(spentSec / 60);
+        var spentRem = spentSec % 60;
+        var timeSpentStr = spentMin + ' phút ' + spentRem + ' giây';
+
+        var sName = userState.studentName || (byId('studentName') ? byId('studentName').value.trim() : '') || 'Học sinh';
+        var sClass = userState.studentClass || (byId('studentClass') ? byId('studentClass').value.trim() : '') || '';
+
+        if (byId('totalScoreText')) byId('totalScoreText').textContent = totalScore.toFixed(2).replace('.', ',') + ' / ' + maxAutoScore.toFixed(2).replace('.', ',') + ' điểm' + (hasEssayPart ? ' (Trắc nghiệm I–III)' : '');
+        if (byId('timeSpentText')) byId('timeSpentText').textContent = '⏱ Thời gian làm: ' + timeSpentStr;
+
+        var bdHtml = '';
+        if (p1List.length) bdHtml += '<div class="breakdown-box"><strong>Phần I (Nhiều lựa chọn):</strong><br>' + p1Correct + '/' + p1List.length + ' câu &mdash; <strong>' + p1Score.toFixed(2).replace('.', ',') + ' đ</strong></div>';
+        if (p2List.length) bdHtml += '<div class="breakdown-box"><strong>Phần II (Đúng/Sai):</strong><br>' + p2Full + '/' + p2List.length + ' câu trọn điểm &mdash; <strong>' + p2Score.toFixed(2).replace('.', ',') + ' đ</strong></div>';
+        if (p3List.length) bdHtml += '<div class="breakdown-box"><strong>Phần III (Trả lời ngắn):</strong><br>' + p3Correct + '/' + p3List.length + ' câu &mdash; <strong>' + p3Score.toFixed(2).replace('.', ',') + ' đ</strong></div>';
+        if (byId('scoreBreakdown')) byId('scoreBreakdown').innerHTML = bdHtml;
+
+        var banner = byId('resultBanner');
+        if (banner) banner.classList.add('show');
+
+        /* Copy updated result dots to mobile drawer */
+        var drawerContent = byId('drawerNavContent');
+        var desktopNav = byId('navRoot');
+        if (drawerContent && desktopNav) {
+          drawerContent.innerHTML = desktopNav.innerHTML;
+          bindNavDots(drawerContent);
+        }
+
+        /* Send to Google Sheets */
+        sendToGoogleSheets({
+          studentName: sName,
+          studentClass: sClass,
+          totalScore: totalScore,
+          part1Score: p1Score,
+          part2Score: p2Score,
+          part3Score: p3Score,
+          timeSpent: timeSpentStr,
+          tabSwitches: userState.tabSwitches,
+          answers: { p1: userState.p1, p2: userState.p2, p3: userState.p3 }
+        });
+
+        /* Show nice Score Summary Modal */
+        var ratio10 = maxAutoScore > 0 ? (totalScore / maxAutoScore) * 10 : 0;
+        var evalMsg = ratio10 >= 9 ? '🌟 Xuất sắc! Làm chủ hoàn toàn phần trắc nghiệm.' :
+                      ratio10 >= 8 ? '🎉 Rất giỏi! Tư duy và kỹ năng làm bài tốt.' :
+                      ratio10 >= 6.5 ? '👍 Khá tốt! Hãy xem lại vài câu sai để đạt điểm tối đa.' :
+                      ratio10 >= 5 ? '📖 Đạt trung bình! Mở lời giải chi tiết để củng cố kiến thức nhé.' :
+                      '💪 Cần ôn luyện thêm! Hãy đọc kỹ lời giải chi tiết từng câu bên dưới.';
+
+        openModal(
+          (isAutoTimeout ? '<div style="color:#dc2626; font-weight:700; text-align:center; margin-bottom:8px;">⏰ ĐÃ HẾT THỜI GIAN LÀM BÀI!</div>' : '') +
+          '<div class="cx-score-circle">' +
+            '<div style="font-size:1.75rem; font-weight:800; line-height:1;">' + totalScore.toFixed(2).replace('.', ',') + '</div>' +
+            '<div style="font-size:0.78rem; opacity:0.9;">/ ' + maxAutoScore.toFixed(0) + ' điểm TN</div>' +
+          '</div>' +
+          (hasEssayPart ? '<div style="text-align:center; font-size:0.84rem; color:#475569; margin-bottom:6px;">Phần IV Tự luận (1,50đ) làm ra giấy và đối chiếu lời giải chi tiết bên dưới.</div>' : '') +
+          '<div style="text-align:center; font-weight:700; font-size:1.05rem; margin-bottom:4px;">' + evalMsg + '</div>' +
+          '<div style="text-align:center; font-size:0.88rem; color:var(--muted); margin-bottom:12px;">' + escapeHtml(sName) + (sClass ? ' • ' + escapeHtml(sClass) : '') + ' • ' + timeSpentStr + '</div>' +
+          '<div class="score-breakdown" style="margin-bottom:16px;">' + bdHtml + '</div>' +
+          '<div class="cx-actions" style="justify-content:center;">' +
+            '<button type="button" class="btn btn-primary" id="cxViewSolBtn">🔍 Xem lời giải chi tiết</button>' +
+            '<button type="button" class="btn btn-outline" id="cxCloseResBtn">Đóng</button>' +
+          '</div>'
+        );
+
+        byId('cxViewSolBtn').onclick = function() {
+          closeModal();
+          var sols = document.querySelectorAll('.sol-box');
+          for (var i = 0; i < sols.length; i++) sols[i].classList.add('open');
+          if (banner) banner.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+        byId('cxCloseResBtn').onclick = function() {
+          closeModal();
+          if (banner) banner.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        };
+      }
+
+      function requestReset() {
+        openModal(
+          '<h3 class="cx-title">🔄 Làm lại đề thi?</h3>' +
+          '<div class="cx-body">Toàn bộ đáp án hiện tại sẽ được xóa để bạn bắt đầu lại từ đầu.</div>' +
+          '<div class="cx-actions">' +
+            '<button type="button" class="btn btn-outline" id="cxCancelReset">Hủy</button>' +
+            '<button type="button" class="btn btn-primary" id="cxConfirmReset">Đồng ý làm lại</button>' +
+          '</div>'
+        );
+        byId('cxCancelReset').onclick = closeModal;
+        byId('cxConfirmReset').onclick = function() {
+          try { localStorage.removeItem(storageKey); } catch (e) {}
+          location.reload();
+        };
+      }
+
+      /* Try upgrading Pure-CSS Math spans to KaTeX when CDN script loads */
+      function tryUpgradeKatex() {
+        if (typeof window.katex === 'undefined') return false;
+        var nodes = document.querySelectorAll('#appInteractive .mx[data-latex]');
+        for (var i = 0; i < nodes.length; i++) {
+          var el = nodes[i];
+          var texStr = el.getAttribute('data-latex');
+          var disp = el.getAttribute('data-disp') === '1';
+          if (!texStr) continue;
+          try {
+            var rendered = window.katex.renderToString(texStr, {
+              displayMode: disp,
+              throwOnError: true,
+              strict: false
+            });
+            el.innerHTML = rendered;
+            el.removeAttribute('data-latex');
+          } catch (e) {}
+        }
+        return true;
+      }
+
+      function initApp() {
+        loadState();
+        applySavedUiSelections();
+        updateProgress();
+
+        /* Cascading Class -> Student Roster */
+        var nameSel = byId('studentNameSelect');
+        var nameInp = byId('studentName');
+        var classInp = byId('studentClass');
+        populateStudentDropdown(nameSel, nameInp, classInp ? classInp.value : '', userState.studentName);
+
+        if (nameSel) {
+          nameSel.addEventListener('change', function() {
+            if (this.value === 'CUSTOM_NAME_INPUT') {
+              if (nameInp) { nameInp.style.display = 'block'; nameInp.value = ''; nameInp.focus(); }
+              userState.studentName = '';
+            } else {
+              if (nameInp) { nameInp.style.display = 'none'; nameInp.value = this.value; }
+              userState.studentName = this.value;
+            }
+            saveState();
+          });
+        }
+        if (nameInp) nameInp.addEventListener('input', function() { userState.studentName = this.value; saveState(); });
+        if (classInp) {
+          var onClassChange = function() {
+            userState.studentClass = this.value;
+            userState.studentName = '';
+            if (nameInp) nameInp.value = '';
+            populateStudentDropdown(nameSel, nameInp, this.value, '');
+            saveState();
+          };
+          classInp.addEventListener('input', onClassChange);
+          classInp.addEventListener('change', onClassChange);
+        }
+
+        /* Bind Part I MCQ options */
+        var mcOpts = document.querySelectorAll('.mc-opt[data-qidx]');
+        for (var i = 0; i < mcOpts.length; i++) {
+          (function(opt) {
+            opt.addEventListener('click', function() {
+              if (userState.submitted || userState.lockedByTimeout) return;
+              var qIdx = parseInt(opt.getAttribute('data-qidx'), 10);
+              var oIdx = parseInt(opt.getAttribute('data-oidx'), 10);
+              userState.p1[qIdx] = oIdx;
+              var sibs = document.querySelectorAll('.mc-opt[data-qidx="' + qIdx + '"]');
+              for (var k = 0; k < sibs.length; k++) {
+                sibs[k].classList.toggle('selected', parseInt(sibs[k].getAttribute('data-oidx'), 10) === oIdx);
+              }
+              saveState();
+              updateProgress();
+            });
+          })(mcOpts[i]);
+        }
+
+        /* Bind Part II T/F buttons */
+        var tfBtns = document.querySelectorAll('.tf-btn[data-qidx]');
+        for (var j = 0; j < tfBtns.length; j++) {
+          (function(btn) {
+            btn.addEventListener('click', function() {
+              if (userState.submitted || userState.lockedByTimeout) return;
+              var qIdx = parseInt(btn.getAttribute('data-qidx'), 10);
+              var sIdx = parseInt(btn.getAttribute('data-sidx'), 10);
+              var val = btn.getAttribute('data-val') === 'T';
+              if (!userState.p2[qIdx]) userState.p2[qIdx] = {};
+              userState.p2[qIdx][sIdx] = val;
+              var bT = byId('tfbtn-p2-q' + qIdx + '-' + sIdx + '-T');
+              var bF = byId('tfbtn-p2-q' + qIdx + '-' + sIdx + '-F');
+              if (bT) bT.classList.toggle('active-true', val === true);
+              if (bF) bF.classList.toggle('active-false', val === false);
+              saveState();
+              updateProgress();
+            });
+          })(tfBtns[j]);
+        }
+
+        /* Bind Part III Short Answer inputs + Quick mobile symbol chips */
+        var saInputs = document.querySelectorAll('.sa-input[data-qidx]');
+        for (var k = 0; k < saInputs.length; k++) {
+          (function(inp) {
+            inp.addEventListener('input', function() {
+              if (userState.submitted || userState.lockedByTimeout) return;
+              var qIdx = parseInt(inp.getAttribute('data-qidx'), 10);
+              userState.p3[qIdx] = inp.value;
+              saveState();
+              updateProgress();
+            });
+          })(saInputs[k]);
+        }
+        var saChips = document.querySelectorAll('.sa-chip[data-target]');
+        for (var c = 0; c < saChips.length; c++) {
+          (function(chip) {
+            chip.addEventListener('click', function() {
+              if (userState.submitted || userState.lockedByTimeout) return;
+              var target = byId(chip.getAttribute('data-target'));
+              if (!target) return;
+              var ch = chip.getAttribute('data-char');
+              if (ch === 'CLEAR') target.value = '';
+              else target.value = target.value + ch;
+              target.dispatchEvent(new Event('input'));
+              target.focus();
+            });
+          })(saChips[c]);
+        }
+
+        /* Bind Solution toggles */
+        var solBtns = document.querySelectorAll('.btn-sol[data-sol-for]');
+        for (var s = 0; s < solBtns.length; s++) {
+          (function(sb) {
+            sb.addEventListener('click', function() {
+              var box = byId('sol-' + sb.getAttribute('data-sol-for'));
+              if (box) box.classList.toggle('open');
+            });
+          })(solBtns[s]);
+        }
+
+        /* Bind Nav & Action buttons */
+        bindNavDots(document);
+        if (byId('submitBtn')) byId('submitBtn').addEventListener('click', requestSubmit);
+        if (byId('mobSubmitBtn')) byId('mobSubmitBtn').addEventListener('click', requestSubmit);
+        if (byId('resetBtn')) byId('resetBtn').addEventListener('click', requestReset);
+        if (byId('openDrawerBtn')) byId('openDrawerBtn').addEventListener('click', openDrawer);
+        if (byId('closeDrawerBtn')) byId('closeDrawerBtn').addEventListener('click', closeDrawer);
+        if (byId('navDrawer')) byId('navDrawer').addEventListener('click', closeDrawer);
+        if (byId('cxModal')) byId('cxModal').addEventListener('click', function() {
+          if (userState.lockedByTimeout && !userState.submitted) return;
+          closeModal();
+        });
+        if (byId('mobTopBtn')) byId('mobTopBtn').addEventListener('click', function() { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+        if (byId('gsRetryBtn')) byId('gsRetryBtn').addEventListener('click', function() { if (lastSyncPayload) sendToGoogleSheets(lastSyncPayload); });
+
+        /* Track tab visibility switches */
+        document.addEventListener('visibilitychange', function() {
+          if (document.hidden && !userState.submitted) {
+            userState.tabSwitches++;
+          }
+        });
+
+        /* Enable interactive view + start timer */
+        document.body.classList.add('js');
+        startTimer();
+
+        /* Attempt async KaTeX upgrade if loaded / loads within a few seconds */
+        if (!tryUpgradeKatex()) {
+          var tries = 0;
+          var kTimer = setInterval(function() {
+            tries++;
+            if (tryUpgradeKatex() || tries >= 25) clearInterval(kTimer);
+          }, 250);
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initApp);
+      } else {
+        initApp();
+      }
+    })();
+  </script>
+</body>
+</html>
